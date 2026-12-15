@@ -1,3 +1,4 @@
+import {formatMemoDate} from './date-display.js';
 import { PDFDocument, rgb, pushGraphicsState, popGraphicsState, scale } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import Tesseract from "tesseract.js";
@@ -271,7 +272,7 @@ export class MemoPDFRenderer {
     );
     draw(draft.prosecutor, "prosecutor");
     draw(counselText(draft), "counsel");
-    draw(draft.filingDate?.replaceAll("-", ".") ?? "", "filingDate");
+    draw(formatMemoDate(draft.filingDate), "filingDate");
     draw(hearing.text, "firstHearing");
     const [x, y, w, h] = boxes.detention;
     let fitted = false;

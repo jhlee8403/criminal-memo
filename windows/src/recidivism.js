@@ -1,3 +1,4 @@
+import {formatMemoDate} from './date-display.js';
 // Separate, conservative evidence extraction. No changes to the indictment parsers.
 const compact=s=>String(s).normalize('NFC').replace(/\s/g,'');
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -125,6 +126,6 @@ export function assessRecidivism(document,defs){
 export function recidivismGlyphs(draft){return draft.defendants.map(p=>{const status=draft.recidivism?.find(e=>e.defendantId===p.id)?.status;return {text:status==='yes'?'O':status==='no'?'X':' ',color:status==='yes'?'red':'black'};});}
 export function recidivismText(draft){
   return (draft.recidivism||[]).flatMap(entry=>entry.status==='yes'?entry.records.map(r=>({entry,r})):[]).sort((a,b)=>a.r.sourceOrder-b.r.sourceOrder).map(({entry,r},i)=>{
-    const [y,m,d]=r.date.split('-').map(Number);return `${i+1}.${draft.defendants.length>1?'피고인 '+entry.defendantName+' ':''}누범: ${y}. ${m}. ${d}. ${r.label}`;
+    return `${i+1}.${draft.defendants.length>1?'피고인 '+entry.defendantName+' ':''}누범: ${formatMemoDate(r.date)} ${r.label}`;
   }).join('\n');
 }

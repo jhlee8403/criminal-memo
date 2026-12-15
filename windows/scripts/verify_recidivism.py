@@ -25,7 +25,7 @@ def verify(c,private=False):
  spans=[s for b in p.get_text('dict',clip=RECORD)['blocks']for l in b.get('lines',[])for s in l['spans']]
  actual=''.join(p.get_text(clip=RECORD).split());text=c.get('text')
  if private:
-  y,m,day=c['dates'][0].split('-');label='집행종료'if c['types'][0]=='executionEnd'else'가석방 경과';text=f'1.누범: {int(y)}. {int(m)}. {int(day)}. {label}'
+  y,m,day=c['dates'][0].split('-');label='집행종료'if c['types'][0]=='executionEnd'else'가석방 경과';text=f'1.누범: {int(y)}.{int(m)}.{int(day)}. {label}'
  check(actual==''.join(text.split()),c['id']+': exact numbered date/type/owner record text')
  check(all(s['color']==0xff0000 for s in spans),c['id']+': red records only')
  check(all(CELL.contains(fitz.Rect(s['bbox']))for s in spans),c['id']+': all text inside record cell; normal column untouched')
@@ -57,6 +57,6 @@ if r['realSamples']:
  check(r['realSamples'][0]['dates']==['2025-10-31'],'real first sample correct end date only')
  check(r['realSamples'][1]['dates']==['2025-09-24'],'real second sample correct expiry date only')
  check(r['realSamples'][1]['historyPages']==[[1,2]],'real history spans both extracted pages')
-check(not subprocess.check_output(['git','diff','0fc3adb','--','windows/src/storage.js','windows/src/batch.js','windows/src/first-hearing.js','windows/src/batch-save.js','windows/scripts/build.mjs','windows/vendor'],cwd=ROOT.parent),'storage/hearing/OCR assets/build unchanged')
+check(not subprocess.check_output(['git','diff','0fc3adb','--','windows/src/storage.js','windows/src/batch.js','windows/src/batch-save.js','windows/scripts/build.mjs','windows/vendor'],cwd=ROOT.parent),'storage/OCR assets/build unchanged; hearing display verified separately')
 result={'checksPassed':count,'pdfsVerified':len(r['cases'])*2+len(r['realSamples']),'realSampleCount':len(r['realSamples']),'templateChangedPixelsAt4x':changes,'templateSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),'htmlSHA256':r['htmlSHA256'],'windowsEdge104Verified':False,'originalSamplesCommitted':False}
 (OUT/'pdf-report.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

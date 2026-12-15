@@ -31,9 +31,9 @@ for name in r['emitted']:check_second(fitz.open(OUT/name),name)
 for i,d in enumerate(r['definitions']):
  p=fitz.open(OUT/d['output'])[0]
  check(text(p,'case')==d['case'],'filename case '+str(i))
- check(text(p,'filing')=='2026.11.17','body filing date, ignoring later submission '+str(i))
+ check(text(p,'filing')=='2026.11.17.','body filing date, ignoring later submission '+str(i))
  check(text(p,'prosecutor')=='김가상','prosecutor '+str(i))
- check(text(p,'hearing').splitlines()==['2026. 11. 18.',d['time'][:2]+':'+d['time'][2:]],'new hearing cell, two lines '+str(i))
+ check(text(p,'hearing').splitlines()==['2026.11.18.',d['time'][:2]+':'+d['time'][2:]],'new hearing cell, two lines '+str(i))
  check(text(p,'names').splitlines()==[f"{n+1}. {v.get('name','박가상')}" for n,v in enumerate(d['people'])],'names and order '+str(i))
  expected=''.join('O' if v.get('detention') and '구속' in v['detention'] and '불구속' not in v['detention'] else 'X' for v in d['people'])
  check(text(p,'detention')==expected,'detention order '+str(i))

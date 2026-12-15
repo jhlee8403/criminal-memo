@@ -1,0 +1,13 @@
+{
+  "checksPassed": 200,
+  "pdfsVerified": 30,
+  "realSampleCount": 2,
+  "templateChangedPixelsAt4x": [
+    1908,
+    1894
+  ],
+  "templateSHA256": "79e17a5375a286f23b383ae95752b0b8247c98b5b7d5d05396f1ba78b22d92df",
+  "htmlSHA256": "6ffb9ce28c82b89c19e758e57e66b0d53bde1d734f1e3b02590897be3a05c6bb",
+  "windowsEdge104Verified": false,
+  "originalSamplesCommitted": false
+}

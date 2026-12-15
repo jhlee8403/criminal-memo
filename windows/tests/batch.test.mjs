@@ -13,7 +13,7 @@ test('missing/ambiguous filenames never select an arbitrary case',()=>{
 });
 for(const date of ['2026-11-18','20261118','2026.11.18','2026. 11. 18.'])
  for(const time of ['10:00','1000'])test(`flexible hearing ${date} ${time}`,()=>{
-   assert.equal(assessFirstHearing({date,time},{required:true}).text,'2026. 11. 18.\n10:00');
+   assert.equal(assessFirstHearing({date,time},{required:true}).text,'2026.11.18.\n10:00');
    assert.equal(memoFilename('2026고단203948',{date,time}),'1000 2026고단203948.pdf');
  });
 test('batch requires both date/time and valid calendar/clock',()=>{

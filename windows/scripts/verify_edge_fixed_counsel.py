@@ -33,7 +33,7 @@ for c in r['counselCases']:
  check('500' not in text(p,(385,78,497,98)) and '명령' not in text(p,(385,78,497,98)),c['id']+': no opinion/payment text')
  check(text(p,(537,48,562,70))==c['detention'],c['id']+': detention X without field for 고정')
  check(text(p,(385,48,497,70))=='이가상',c['id']+': prosecutor unchanged')
- check(text(p,(231,247,461,267))=='2026.11.17',c['id']+': body filing priority unchanged')
+ check(text(p,(231,247,461,267))=='2026.11.17.',c['id']+': body filing priority unchanged')
  lower=[]
  for span in p.get_texttrace():
   for char in span['chars']:

@@ -1,3 +1,4 @@
+import {formatMemoDate} from './date-display.js';
 import { validDate } from './core.js';
 export function normalizeHearingDate(value) {
   const s=String(value??'').trim();
@@ -18,6 +19,5 @@ export function assessFirstHearing(input = {}, {required=false} = {}) {
   const date=normalizeHearingDate(rawDate),time=normalizeHearingTime(rawTime);
   if(!date) return invalid('첫기일 날짜는 실제 존재하는 YYYY-MM-DD 또는 YYYYMMDD 형식으로 입력하세요.');
   if(!time) return invalid('첫기일 시간은 24시간제 HH:mm 또는 HHmm 형식으로 입력하세요.');
-  const [y,m,d]=date.split('-');
-  return {text:`${y}. ${+m}. ${+d}.\n${time}`,error:''};
+  return {text:`${formatMemoDate(date)}\n${time}`,error:''};
 }

@@ -1,6 +1,8 @@
 # Criminal Memo — 회사 폴더 대체 저장·고정사건 변호인 시험판
 
-최신 기능: [새 양식·누범 전과·집유결격자 피고인별 O/X 검증](docs/RECIDIVISM_VALIDATION.md).
+최신 수정: [모든 메모 날짜 YYYY.M.D. 표시 통일 검증](docs/DATE_DISPLAY_VALIDATION.md).
+
+이전 기능: [새 양식·누범 전과·집유결격자 피고인별 O/X 검증](docs/RECIDIVISM_VALIDATION.md).
 
 이전 기능: [필요적국선·국참 피고인별 판정 및 죄명 통합 검증](docs/PER_DEFENDANT_VALIDATION.md).
 
