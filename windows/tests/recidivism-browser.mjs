@@ -14,6 +14,7 @@ async function makeSource(pages){const d=await PDFDocument.create();d.registerFo
 try{
  const p=await ctx.newPage();p.on('pageerror',e=>report.errors.push(e.message));await p.goto(pathToFileURL(html).href);await p.waitForFunction(()=>!!window.CM&&document.querySelector('#templateInfo').textContent.includes('최종 2페이지'));
  const cases=[...fixtures.map(f=>({...f,seq:'O',records:1})),...['OO','OX','XO','XX',' OX'].map(seq=>bodyCase(seq.replaceAll(' ','_'),seq)),bodyCase('many','O',{many:true}),bodyCase('law-unknown','OO',{sharedLaw:true}),bodyCase('history-unknown','OO',{sharedHistory:true}),bodyCase('numbered','OX',{numbered:true}),bodyCase('wrong-date','O',{badDate:true})];
+ const quoted=bodyCase('quoted','O');quoted.pages=quoted.pages.map(text=>text.replace('종료하였다.','종료하였다고 주장하였다.'));quoted.seq=' ';quoted.records=0;cases.push(quoted);
  const realPaths=process.env.CM_RECID_REAL_SOURCES?JSON.parse(await fs.readFile(process.env.CM_RECID_REAL_SOURCES,'utf8')):[];if(process.env.CM_REQUIRE_REAL==='1')assert.equal(realPaths.length,2);
  for(const[i,path]of realPaths.entries())cases.push({id:'real-'+(i+1),path,seq:'O',records:1,expected:fixtures[i].expected,type:fixtures[i].type,private:true});
  if(process.env.CM_RECID_SMOKE==='1')cases.splice(2);

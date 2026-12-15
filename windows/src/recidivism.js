@@ -95,7 +95,8 @@ function candidates(block,defs){
     const prefix=s.slice(sentenceStart,event.index),refs=ownersIn(prefix,defs);
     const badSubject=/피고인들/.test(prefix)||[...prefix.matchAll(/피고인([가-힣]{2,5})(?:은|는)/g)].some(m=>!defs.some(p=>compact(p.name)===m[1]))||[...prefix.matchAll(/피고인(?:제)?(\d+)/g)].some(m=>Number(m[1])<1||Number(m[1])>defs.length);
     const owner=badSubject?null:refs.length===1?refs[0]:refs.length>1?null:block.owner;
-    const negated=/않|아니|없|예정|추정|불명|못/.test(s.slice(event.end,event.end+25).split(/[.。]/)[0]);
+    const tail=s.slice(event.end,event.end+25).split(/[.。]/)[0];
+    const negated=/^(?:고|는|면|며|던)/.test(tail)||/않|아니|없|예정|추정|불명|못|주장|전언|소문|추측|불확실|미확인|확인필요|가정|여부/.test(tail);
     const preceding=dates.filter(d=>d.index>=sentenceStart&&d.index+d[0].length<=event.index),date=preceding.at(-1);
     const bridge=date?s.slice(date.index+date[0].length,event.index):'';
     const competing=/선고|확정|입소|가석방(?:되어|되었|되었다|일)|[.。!?]|또는|내지/.test(bridge);
