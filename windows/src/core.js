@@ -1,3 +1,5 @@
+import {assessRecidivism} from "./recidivism.js";
+export {recidivismGlyphs,recidivismText} from "./recidivism.js";
 // Pure business rules: no browser, filesystem or network dependencies.
 export const AGE_RULES = Object.freeze({
   juvenileUnder: 19,
@@ -670,6 +672,8 @@ export class IndictmentParser {
       warnings: [],
     };
     assignChargeAttribution(draft,sections,document.usedOCR,lines);
+    draft.recidivism=assessRecidivism(document,draft.defendants);
+    draft.recidivism.forEach((entry,i)=>entry.warnings.forEach(w=>draft.warnings.push(`피고인 ${i+1}: 누범 전력 · ${w}`)));
     if (!draft.defendants.length)
       draft.warnings.push("피고인 이름을 자동 추출하지 못했습니다.");
     if (!draft.prosecutor) draft.warnings.push("검사 이름을 확인하세요.");

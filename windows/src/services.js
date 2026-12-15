@@ -12,7 +12,7 @@ import {
   juryGlyph,
   complaintMarks,
   mandatoryGlyphs, juryGlyphs, memoChargeLines,
-  redactResidentNumbers,
+  redactResidentNumbers, recidivismGlyphs, recidivismText,
 } from "./core.js";
 export const bytes = (b64) =>
   Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
@@ -30,6 +30,8 @@ export const boxes = {
   juvenile: markFitRects.juvenile,
   jury: markFitRects.jury,
   mandatory: markFitRects.mandatory,
+  disqualification: markFitRects.disqualification,
+  records: [340, 130, 171, 106],
   // Measured printed labels/cell rules in the unchanged 595 x 841 pt original.
   // Top-origin ellipse bounds; stay within x=516.442..565.496 and each row.
   opposition: [517.1, 149, 47.4, 21.4],
@@ -229,7 +231,7 @@ export class MemoPDFRenderer {
       if (!value) return;
       const [x, y, w, h] = boxes[key];
       // Only the counsel cell may shrink further to preserve all listed lawyers.
-      for (let size = 11; size >= (key === "counsel" ? 4 : 8); size -= 0.5) {
+      for (let size = 11; size >= (["counsel","records"].includes(key) ? 4 : 8); size -= 0.5) {
         // A hearing must stay exactly two lines; shrink instead of wrapping its date.
         if (key === "firstHearing" && value.split("\n").some(l => font.widthOfTextAtSize(l, size) > w)) continue;
         const lines = [];
@@ -252,7 +254,7 @@ export class MemoPDFRenderer {
               y: height - y - size - i * lineHeight,
               size,
               font,
-              color: rgb(0, 0, 0),
+              color: key === "records" ? rgb(1,0,0) : rgb(0, 0, 0),
             }),
           );
           return;
@@ -261,6 +263,7 @@ export class MemoPDFRenderer {
       throw Error(`${key}: 내용이 칸을 넘습니다. 줄여 주세요.`);
     };
     draw(caseNumber, "caseNumber");
+    draw(recidivismText(draft), "records");
     draw(numbered(draft.defendants.map((p) => p.name)), "defendants");
     draw(
       numbered(memoChargeLines(draft)),
@@ -323,6 +326,7 @@ export class MemoPDFRenderer {
     drawOverlay(juvenileGlyphs(draft),'juvenile');
     drawOverlay(juryGlyphs(draft),'jury');
     drawOverlay(mandatoryGlyphs(draft),'mandatory');
+    drawOverlay(recidivismGlyphs(draft),'disqualification');
     return await doc.save();
   }
 }

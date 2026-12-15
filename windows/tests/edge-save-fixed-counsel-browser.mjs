@@ -105,6 +105,8 @@ try{
    assert.equal(before.defendants[0].counsel.status,'needsReview');
    // This comparison fixture has exactly one defendant; migrate its legacy schema.
    before.defendants[0].chargeAttribution='confirmed';
+   // Hold the newly introduced recidivism overlay equal in this counsel-only comparison.
+   before.recidivism=draft.recidivism.map((r,i)=>({...r,defendantId:before.defendants[i].id}));
    const beforeBytes=await page.evaluate(async d=>Array.from(await CM.MemoPDFRenderer.render(d,{caseNumber:'2026고정8000',firstHearing:{date:'20261120',time:'1000'}})),before);await fs.writeFile(resolve(out,'fixed-regular-before.pdf'),Buffer.from(beforeBytes));
    report.boundaryComparison={beforeValue:old.values('변호인',text.split('\n')),beforeStatus:before.defendants[0].counsel.status,afterName:c.expected};
   }

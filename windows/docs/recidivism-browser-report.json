@@ -1,0 +1,474 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "windowsEdge104Verified": false,
+  "htmlSHA256": "e1f6bd0fdd148c3a2821228b0daa4fec1421f3dd5fad0bd19a284b2682fba295",
+  "externalRequests": [],
+  "errors": [],
+  "cases": [
+    {
+      "id": "execution",
+      "file": "execution-after.pdf",
+      "seq": "O",
+      "recordCount": 1,
+      "dates": [
+        "2025-10-31"
+      ],
+      "types": [
+        "executionEnd"
+      ],
+      "law": [
+        "yes"
+      ],
+      "statuses": [
+        "yes"
+      ],
+      "historyPages": [
+        [
+          1
+        ]
+      ],
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "text": "1.누범: 2025. 10. 31. 집행종료",
+      "warningPresent": false
+    },
+    {
+      "id": "parole",
+      "file": "parole-after.pdf",
+      "seq": "O",
+      "recordCount": 1,
+      "dates": [
+        "2025-09-24"
+      ],
+      "types": [
+        "paroleExpiry"
+      ],
+      "law": [
+        "yes"
+      ],
+      "statuses": [
+        "yes"
+      ],
+      "historyPages": [
+        [
+          1,
+          2
+        ]
+      ],
+      "evidencePages": [
+        [
+          2
+        ]
+      ],
+      "text": "1.누범: 2025. 9. 24. 가석방 경과",
+      "warningPresent": false
+    },
+    {
+      "id": "OO",
+      "file": "OO-after.pdf",
+      "seq": "OO",
+      "recordCount": 2,
+      "dates": [
+        "2025-10-31",
+        "2025-10-31"
+      ],
+      "types": [
+        "executionEnd",
+        "executionEnd"
+      ],
+      "law": [
+        "yes",
+        "yes"
+      ],
+      "statuses": [
+        "yes",
+        "yes"
+      ],
+      "historyPages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "evidencePages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "text": "1.피고인 김가상 누범: 2025. 10. 31. 집행종료\n2.피고인 이가상 누범: 2025. 10. 31. 집행종료",
+      "warningPresent": false
+    },
+    {
+      "id": "OX",
+      "file": "OX-after.pdf",
+      "seq": "OX",
+      "recordCount": 1,
+      "dates": [
+        "2025-10-31"
+      ],
+      "types": [
+        "executionEnd"
+      ],
+      "law": [
+        "yes",
+        "no"
+      ],
+      "statuses": [
+        "yes",
+        "no"
+      ],
+      "historyPages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "text": "1.피고인 김가상 누범: 2025. 10. 31. 집행종료",
+      "warningPresent": false
+    },
+    {
+      "id": "XO",
+      "file": "XO-after.pdf",
+      "seq": "XO",
+      "recordCount": 1,
+      "dates": [
+        "2025-10-31"
+      ],
+      "types": [
+        "executionEnd"
+      ],
+      "law": [
+        "no",
+        "yes"
+      ],
+      "statuses": [
+        "no",
+        "yes"
+      ],
+      "historyPages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "text": "1.피고인 이가상 누범: 2025. 10. 31. 집행종료",
+      "warningPresent": false
+    },
+    {
+      "id": "XX",
+      "file": "XX-after.pdf",
+      "seq": "XX",
+      "recordCount": 0,
+      "dates": [],
+      "types": [],
+      "law": [
+        "no",
+        "no"
+      ],
+      "statuses": [
+        "no",
+        "no"
+      ],
+      "historyPages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "evidencePages": [],
+      "text": "",
+      "warningPresent": false
+    },
+    {
+      "id": "_OX",
+      "file": "_OX-after.pdf",
+      "seq": " OX",
+      "recordCount": 1,
+      "dates": [
+        "2025-10-31"
+      ],
+      "types": [
+        "executionEnd"
+      ],
+      "law": [
+        "yes",
+        "yes",
+        "no"
+      ],
+      "statuses": [
+        "unknown",
+        "yes",
+        "no"
+      ],
+      "historyPages": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "text": "1.피고인 이가상 누범: 2025. 10. 31. 집행종료",
+      "warningPresent": true
+    },
+    {
+      "id": "many",
+      "file": "many-after.pdf",
+      "seq": "O",
+      "recordCount": 6,
+      "dates": [
+        "2025-10-31",
+        "2024-08-15",
+        "2023-07-14",
+        "2022-06-13",
+        "2021-05-12",
+        "2020-04-11"
+      ],
+      "types": [
+        "executionEnd",
+        "executionEnd",
+        "executionEnd",
+        "executionEnd",
+        "executionEnd",
+        "executionEnd"
+      ],
+      "law": [
+        "yes"
+      ],
+      "statuses": [
+        "yes"
+      ],
+      "historyPages": [
+        [
+          1
+        ]
+      ],
+      "evidencePages": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "text": "1.누범: 2025. 10. 31. 집행종료\n2.누범: 2024. 8. 15. 집행종료\n3.누범: 2023. 7. 14. 집행종료\n4.누범: 2022. 6. 13. 집행종료\n5.누범: 2021. 5. 12. 집행종료\n6.누범: 2020. 4. 11. 집행종료",
+      "warningPresent": false
+    },
+    {
+      "id": "law-unknown",
+      "file": "law-unknown-after.pdf",
+      "seq": "  ",
+      "recordCount": 0,
+      "dates": [],
+      "types": [],
+      "law": [
+        "unknown",
+        "unknown"
+      ],
+      "statuses": [
+        "unknown",
+        "unknown"
+      ],
+      "historyPages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "evidencePages": [],
+      "text": "",
+      "warningPresent": true
+    },
+    {
+      "id": "history-unknown",
+      "file": "history-unknown-after.pdf",
+      "seq": "  ",
+      "recordCount": 0,
+      "dates": [],
+      "types": [],
+      "law": [
+        "yes",
+        "yes"
+      ],
+      "statuses": [
+        "unknown",
+        "unknown"
+      ],
+      "historyPages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "evidencePages": [],
+      "text": "",
+      "warningPresent": true
+    },
+    {
+      "id": "numbered",
+      "file": "numbered-after.pdf",
+      "seq": "OX",
+      "recordCount": 1,
+      "dates": [
+        "2025-10-31"
+      ],
+      "types": [
+        "executionEnd"
+      ],
+      "law": [
+        "yes",
+        "no"
+      ],
+      "statuses": [
+        "yes",
+        "no"
+      ],
+      "historyPages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "text": "1.피고인 김가상 누범: 2025. 10. 31. 집행종료",
+      "warningPresent": false
+    },
+    {
+      "id": "wrong-date",
+      "file": "wrong-date-after.pdf",
+      "seq": " ",
+      "recordCount": 0,
+      "dates": [],
+      "types": [],
+      "law": [
+        "yes"
+      ],
+      "statuses": [
+        "unknown"
+      ],
+      "historyPages": [
+        [
+          1
+        ]
+      ],
+      "evidencePages": [],
+      "text": "",
+      "warningPresent": true
+    }
+  ],
+  "realSamples": [
+    {
+      "id": "real-1",
+      "file": "real-1-after.pdf",
+      "seq": "O",
+      "recordCount": 1,
+      "dates": [
+        "2025-10-31"
+      ],
+      "types": [
+        "executionEnd"
+      ],
+      "law": [
+        "yes"
+      ],
+      "statuses": [
+        "yes"
+      ],
+      "historyPages": [
+        [
+          1
+        ]
+      ],
+      "evidencePages": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "real-2",
+      "file": "real-2-after.pdf",
+      "seq": "O",
+      "recordCount": 1,
+      "dates": [
+        "2025-09-24"
+      ],
+      "types": [
+        "paroleExpiry"
+      ],
+      "law": [
+        "yes"
+      ],
+      "statuses": [
+        "yes"
+      ],
+      "historyPages": [
+        [
+          1,
+          2
+        ]
+      ],
+      "evidencePages": [
+        [
+          2
+        ]
+      ]
+    }
+  ],
+  "passed": true
+}

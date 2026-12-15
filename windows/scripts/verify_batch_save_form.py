@@ -4,7 +4,7 @@ import fitz,numpy as np,json,os,hashlib
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('CM_ARTIFACTS',ROOT/'artifacts/batch-save-form'));LAYOUT=Path(os.environ.get('CM_MARK_ARTIFACTS',OUT/'layout'))
 r=json.loads((OUT/'batch-save-form-browser-report.json').read_text());l=json.loads((LAYOUT/'browser-report.json').read_text());assert r['passed'] and l['passed']
 source=ROOT/'templates/형사메모(1).pdf';original=fitz.open(source)
-BOX={'case':(74,61,171,88),'names':(33,128,173,239),'charges':(180,78,331,239),'prosecutor':(385,48,497,70),'counsel':(385,78,497,98),'filing':(231,247,461,267),'hearing':(34,573,101,617),'detention':(537,48,562,70),'youth':(198.242798,491.310227,234.242798,505.310227),'jury':(203.242798,511.328338,229.242798,525.328338),'mandatory':(108.245914,510.828339,164.245914,525.828339)}
+BOX={'case':(74,61,171,88),'names':(33,128,173,239),'charges':(180,78,331,239),'prosecutor':(385,48,497,70),'counsel':(385,78,497,98),'filing':(231,247,461,267),'hearing':(34,573,101,617),'detention':(537,48,562,70),'youth':(198.242798,491.310227,234.242798,505.310227),'jury':(203.242798,511.328338,229.242798,525.328338),'mandatory':(108.245914,510.828339,164.245914,525.828339),'records':(340,130,511,236),'disqualification':(108,490,165,506)}
 CELL={'case':(69.203,43.872,176.665,100.570),'names':(29.744,124.784,176.665,242.495),'charges':(176.665,73.599,335.22,242.495),'prosecutor':(381.275,43.872,500.731,73.599),'counsel':(381.275,73.599,500.731,100.570),'filing':(227.518,242.495,465.829,268.986),'hearing':(29.744,562.305,106.263,681.455),'detention':(533.353,43.872,565.496,73.599)}
 count=0
 
@@ -24,7 +24,7 @@ def check_second(doc,name):
  check(doc[1].get_text('dict')==original[1].get_text('dict'),name+': second-page text/fonts/positions unchanged')
  check(np.array_equal(raster(doc[1])[1],raster(original[1])[1]),name+': second page pixel-identical')
 check(len(original)==2,'provided original actually has two pages')
-check(hashlib.sha256(source.read_bytes()).hexdigest()=='b16fcb041110090725863c5a4934a03b80ea935f6086d9bcf7111528aeb6f75c','source bytes equal upload')
+check(hashlib.sha256(source.read_bytes()).hexdigest()=='79e17a5375a286f23b383ae95752b0b8247c98b5b7d5d05396f1ba78b22d92df','source bytes equal upload')
 check(source.read_bytes()==(ROOT/'distribution/CriminalMemo/templates/형사메모(1).pdf').read_bytes(),'distributed source unchanged')
 check(len(r['emitted'])==54,'54 PDFs tracked individually, no ZIP')
 for name in r['emitted']:check_second(fitz.open(OUT/name),name)

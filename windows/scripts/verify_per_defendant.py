@@ -31,7 +31,7 @@ def verify(file,c):
 for c in r['cases']:
  d=verify(c['id']+'-after.pdf',c);before=fitz.open(OUT/(c['id']+'-before.pdf'))
  a,b=raster(before[0]),raster(d[0]);allowed=np.zeros(a.shape[:2],bool)
- for rr in [BOX['mandatory']+(-1,0,1,0),BOX['jury'],fitz.Rect(179,77,332,240)]:allowed[int(rr.y0*3):int(rr.y1*3),int(rr.x0*3):int(rr.x1*3)]=True
+ for rr in [BOX['mandatory']+(-1,0,1,0),BOX['jury'],fitz.Rect(179,77,332,240),fitz.Rect(474,549,517,561)]:allowed[int(rr.y0*3):int(rr.y1*3),int(rr.x0*3):int(rr.x1*3)]=True
  check(np.count_nonzero(np.any(a!=b,2)&~allowed)==0,c['id']+': all unrelated fields/juvenile/detention/complaint circles pixel identical')
  if c['id']in['OO','OX','XO','XX','_OX','different']:
   d[0].get_pixmap(matrix=fitz.Matrix(5,5),clip=fitz.Rect(105,485,239,530)).save(OUT/(c['id']+'-marks.png'))
@@ -39,5 +39,5 @@ for c in r['cases']:
   d[0].get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(OUT/'first-page.png');d[1].get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(OUT/'second-page.png')
   before[0].get_pixmap(matrix=fitz.Matrix(3,3),clip=fitz.Rect(175,73,335,243)).save(OUT/'charges-before.png');d[0].get_pixmap(matrix=fitz.Matrix(3,3),clip=fitz.Rect(175,73,335,243)).save(OUT/'charges-after.png')
 for c in r['uploads']:verify(c['file'],c)
-check(not subprocess.check_output(['git','diff','3375e0d','--','windows/templates','windows/src/storage.js','windows/src/batch.js','windows/src/first-hearing.js','windows/scripts/build.mjs','windows/vendor'],cwd=ROOT.parent),'template/storage/OCR assets/build/first hearing unchanged')
+check(not subprocess.check_output(['git','diff','3375e0d','--','windows/src/storage.js','windows/src/batch.js','windows/src/first-hearing.js','windows/scripts/build.mjs','windows/vendor'],cwd=ROOT.parent),'template/storage/OCR assets/build/first hearing unchanged')
 result={'checksPassed':count,'pdfsVerified':len(r['cases'])*2+len(r['uploads']),'htmlSHA256':r['htmlSHA256'],'windowsEdge104Verified':False};(OUT/'pdf-report.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

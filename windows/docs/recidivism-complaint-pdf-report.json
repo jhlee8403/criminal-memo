@@ -1,0 +1,21 @@
+{
+  "checksPassed": 250,
+  "pdfsVerified": 26,
+  "measuredEllipseBounds": {
+    "opposition": [
+      517.1,
+      149.0,
+      564.5,
+      170.4
+    ],
+    "complaint": [
+      517.2,
+      126.2,
+      548.7,
+      146.8
+    ]
+  },
+  "htmlSHA256": "e1f6bd0fdd148c3a2821228b0daa4fec1421f3dd5fad0bd19a284b2682fba295",
+  "templateSHA256": "79e17a5375a286f23b383ae95752b0b8247c98b5b7d5d05396f1ba78b22d92df",
+  "windowsEdge104Verified": false
+}

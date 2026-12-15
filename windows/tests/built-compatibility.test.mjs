@@ -79,7 +79,7 @@ test('the new complete two-page original is embedded byte-for-byte without a sec
   const docs=context.window.CM_DOCUMENTS;
   const original=await fs.readFile(new URL('../templates/형사메모(1).pdf',import.meta.url));
   assert.deepEqual(Buffer.from(docs.template,'base64'),original);
-  assert.equal(createHash('sha256').update(original).digest('hex'),'b16fcb041110090725863c5a4934a03b80ea935f6086d9bcf7111528aeb6f75c');
+  assert.equal(createHash('sha256').update(original).digest('hex'),'79e17a5375a286f23b383ae95752b0b8247c98b5b7d5d05396f1ba78b22d92df');
   assert.equal(docs.secondTemplate,undefined);
   assert.equal(docs.secondTemplateSHA256,undefined);
   const manifest=JSON.parse(await fs.readFile(new URL('manifest.json',root),'utf8'));
