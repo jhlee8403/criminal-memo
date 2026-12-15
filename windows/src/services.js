@@ -1,3 +1,4 @@
+import {chargeCheckNotes,fitChargeCheckNotes} from './charge-check-notes.js';
 import {formatMemoDate} from './date-display.js';
 import { PDFDocument, rgb, pushGraphicsState, popGraphicsState, scale } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
@@ -328,6 +329,10 @@ export class MemoPDFRenderer {
     drawOverlay(juryGlyphs(draft),'jury');
     drawOverlay(mandatoryGlyphs(draft),'mandatory');
     drawOverlay(recidivismGlyphs(draft),'disqualification');
+    const checkNotes=fitChargeCheckNotes(chargeCheckNotes(draft),(text,size)=>font.widthOfTextAtSize(text,size));
+    for(const line of checkNotes.lines)page.drawText(line.text,{
+      x:line.x,y:height-line.baseline,size:checkNotes.fontSize,font,color:rgb(1,0,0),
+    });
     return await doc.save();
   }
 }

@@ -1,0 +1,22 @@
+{
+  "checksPassed": 912,
+  "browserPDFs": 54,
+  "layoutPDFs": 24,
+  "templateSHA256": "79e17a5375a286f23b383ae95752b0b8247c98b5b7d5d05396f1ba78b22d92df",
+  "htmlSHA256": "3e05eb694eb07f964241f22b6d9de898778d8804323f6ae98d3ab88e3145c6b0",
+  "filingBefore": null,
+  "filingAfter": "2026-11-10",
+  "windowsEdge104Verified": false,
+  "folderTest": {
+    "nativeSelectionVerified": false,
+    "oneButtonPickerAndSave": true,
+    "waitedForClose": true,
+    "perFileRetry": true,
+    "simulatedWrites": 10,
+    "byteExact": true,
+    "sequentialClose": true,
+    "partialFailureContinues": true,
+    "collisionPreserved": true,
+    "permissionFallback": true
+  }
+}

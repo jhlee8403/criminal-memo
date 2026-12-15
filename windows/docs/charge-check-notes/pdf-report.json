@@ -1,0 +1,18 @@
+{
+  "checksPassed": 221,
+  "pdfsVerified": 30,
+  "cellBounds": [
+    390.51,
+    484.27,
+    478.063,
+    532.577
+  ],
+  "textBounds": [
+    394.51,
+    488.27,
+    474.063,
+    528.577
+  ],
+  "htmlSHA256": "3e05eb694eb07f964241f22b6d9de898778d8804323f6ae98d3ab88e3145c6b0",
+  "windowsEdge104Verified": false
+}
