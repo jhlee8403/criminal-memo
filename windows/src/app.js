@@ -57,7 +57,7 @@ async function preview(){
   if(entry?.draft){
     const d=entry.draft;
     const lines=[`사건: ${entry.meta.caseNumber}`,`검사: ${d.prosecutor}`,`기소일: ${formatMemoDate(d.filingDate)}`,
-      ...d.defendants.flatMap((p,i)=>[`피고인 ${i+1}: ${p.name}`,`생년월일 앞 6자리: ${p.birthDigits}`,`죄명: ${p.charges.join(', ')}`,`변호인: ${p.counsel.status==='named'?p.counsel.name:p.counsel.status==='needsReview'?'판정 불가':'기재 없음'}`,`구속: ${p.detention==='detained'?'O':p.detention==='released'?'X':'판정 불가'}`]),
+      ...d.defendants.flatMap((p,i)=>[`피고인 ${i+1}: ${p.name}`,`생년월일 앞 6자리: ${p.birthDigits}`,`죄명: ${p.charges.join(', ')}`,`변호인: ${p.counsel.status==='named'?p.counsel.name:p.counsel.status==='needsReview'?'판정 불가':'기재 없음'}`,`구속: ${core.detentionGlyphs([p],{partial:true})[0].text.trim()||'판정 불가'}`]),
       `소년: ${core.juvenileGlyphs(d).map(g=>g.text).join('')}`,`국참(지정 죄명 자동 분류): ${core.juryGlyphs(d).map(g=>g.text).join('').trim()||'보류'}`,
       `필요적국선: ${core.mandatoryGlyphs(d).map(g=>g.text).join('')}`,
       ...d.defendants.map((p,i)=>`피고인 ${i+1} 분류 · 필요적국선: ${core.mandatoryAssessment(p,d.filingDate).glyph.text.trim()||'보류'} / 국참: ${core.juryGlyphs({defendants:[p]})[0].text.trim()||'보류'}`),

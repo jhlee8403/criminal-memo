@@ -1,0 +1,401 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "htmlSHA256": "234791d3db37b8be2c87f9f41d36fa50e7e2678af3e2e08c82103f422dc2c4c8",
+  "windowsEdge104Verified": false,
+  "errors": [],
+  "externalRequests": [],
+  "cases": [
+    {
+      "id": "ordinary-O",
+      "labels": [
+        "O"
+      ],
+      "states": [
+        "detained"
+      ],
+      "details": [
+        null
+      ],
+      "mandatory": "O",
+      "reasons": [
+        [
+          "구속"
+        ]
+      ],
+      "same": true,
+      "warning": false
+    },
+    {
+      "id": "ordinary-X",
+      "labels": [
+        "X"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        null
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": true,
+      "warning": false
+    },
+    {
+      "id": "ordinary-OX",
+      "labels": [
+        "O",
+        "X"
+      ],
+      "states": [
+        "detained",
+        "released"
+      ],
+      "details": [
+        null,
+        null
+      ],
+      "mandatory": "OX",
+      "reasons": [
+        [
+          "구속"
+        ],
+        []
+      ],
+      "same": true,
+      "warning": false
+    },
+    {
+      "id": "ordinary-four",
+      "labels": [
+        "O",
+        "X",
+        "X",
+        "O"
+      ],
+      "states": [
+        "detained",
+        "released",
+        "released",
+        "detained"
+      ],
+      "details": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mandatory": "OXXO",
+      "reasons": [
+        [
+          "구속"
+        ],
+        [],
+        [],
+        [
+          "구속"
+        ]
+      ],
+      "same": true,
+      "warning": false
+    },
+    {
+      "id": "serving-date",
+      "labels": [
+        "X(수형)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "servingSentence"
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "serving-no-date",
+      "labels": [
+        "X(수형)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "servingSentence"
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "serving-unknown-date",
+      "labels": [
+        "X(수형)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "servingSentence"
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "other-unknown-date",
+      "labels": [
+        "X(별건구속)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "otherCase"
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "other-date",
+      "labels": [
+        "X(별건구속)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "otherCase"
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "other-lines",
+      "labels": [
+        "X(별건구속)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "otherCase"
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "mixed-four",
+      "labels": [
+        "O",
+        "X",
+        "X(수형)",
+        "X(별건구속)"
+      ],
+      "states": [
+        "detained",
+        "released",
+        "released",
+        "released"
+      ],
+      "details": [
+        null,
+        null,
+        "servingSentence",
+        "otherCase"
+      ],
+      "mandatory": "OXXX",
+      "reasons": [
+        [
+          "구속"
+        ],
+        [],
+        [],
+        []
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "special-pair",
+      "labels": [
+        "X(수형)",
+        "X(별건구속)"
+      ],
+      "states": [
+        "released",
+        "released"
+      ],
+      "details": [
+        "servingSentence",
+        "otherCase"
+      ],
+      "mandatory": "XX",
+      "reasons": [
+        [],
+        []
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "senior-serving",
+      "labels": [
+        "X(수형)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "servingSentence"
+      ],
+      "mandatory": "O",
+      "reasons": [
+        [
+          "70세 이상"
+        ]
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "juvenile-other",
+      "labels": [
+        "X(별건구속)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "otherCase"
+      ],
+      "mandatory": "O",
+      "reasons": [
+        [
+          "소년"
+        ]
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "fatal-other",
+      "labels": [
+        "X(별건구속)"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        "otherCase"
+      ],
+      "mandatory": "O",
+      "reasons": [
+        [
+          "지정 죄명"
+        ]
+      ],
+      "same": false,
+      "warning": false
+    },
+    {
+      "id": "both-types",
+      "labels": [
+        " "
+      ],
+      "states": [
+        "unknown"
+      ],
+      "details": [
+        null
+      ],
+      "mandatory": " ",
+      "reasons": [
+        []
+      ],
+      "same": true,
+      "warning": true
+    },
+    {
+      "id": "conflict",
+      "labels": [
+        " "
+      ],
+      "states": [
+        "unknown"
+      ],
+      "details": [
+        null
+      ],
+      "mandatory": " ",
+      "reasons": [
+        []
+      ],
+      "same": true,
+      "warning": true
+    },
+    {
+      "id": "body-only",
+      "labels": [
+        "X"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        null
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": true,
+      "warning": false
+    },
+    {
+      "id": "fixed-missing",
+      "labels": [
+        "X"
+      ],
+      "states": [
+        "released"
+      ],
+      "details": [
+        null
+      ],
+      "mandatory": "X",
+      "reasons": [
+        []
+      ],
+      "same": true,
+      "warning": false
+    }
+  ],
+  "passed": true
+}

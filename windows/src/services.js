@@ -1,3 +1,4 @@
+import {fitDetentionTokens} from './detention-layout.js';
 import {chargeCheckNotes,fitChargeCheckNotes} from './charge-check-notes.js';
 import {formatMemoDate} from './date-display.js';
 import { PDFDocument, rgb, pushGraphicsState, popGraphicsState, scale } from "pdf-lib";
@@ -276,6 +277,10 @@ export class MemoPDFRenderer {
     draw(formatMemoDate(draft.filingDate), "filingDate");
     draw(hearing.text, "firstHearing");
     const [x, y, w, h] = boxes.detention;
+    if(glyphs.some(g=>g.text.length>1)){
+      const layout=fitDetentionTokens(glyphs,(text,size)=>font.widthOfTextAtSize(text,size),boxes.detention);
+      for(const run of layout.runs)page.drawText(run.text,{x:run.x,y:height-run.baseline,size:layout.fontSize,font,color:run.color==='red'?rgb(1,0,0):rgb(0,0,0)});
+    }else{
     let fitted = false;
     for (let size = 14; size >= 8; size -= 0.5) {
       const text = glyphs.map((g) => g.text).join("");
@@ -297,6 +302,7 @@ export class MemoPDFRenderer {
       }
     }
     if (!fitted) throw Error("구속 표시가 한 줄에 들어가지 않습니다.");
+    }
     const marks = complaintMarks(draft);
     for (const key of ["opposition", "complaint"]) {
       if (marks[key]) {

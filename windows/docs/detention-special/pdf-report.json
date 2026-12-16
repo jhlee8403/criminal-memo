@@ -1,0 +1,62 @@
+{
+  "checksPassed": 203,
+  "pdfsVerified": 38,
+  "fontSizes": {
+    "ordinary-O": [
+      14.0
+    ],
+    "ordinary-X": [
+      14.0
+    ],
+    "ordinary-OX": [
+      14.0
+    ],
+    "ordinary-four": [
+      10.0
+    ],
+    "serving-date": [
+      7.0293
+    ],
+    "serving-no-date": [
+      7.0293
+    ],
+    "serving-unknown-date": [
+      7.0293
+    ],
+    "other-unknown-date": [
+      4.4643
+    ],
+    "other-date": [
+      4.4643
+    ],
+    "other-lines": [
+      4.4643
+    ],
+    "mixed-four": [
+      2.0216
+    ],
+    "special-pair": [
+      2.5773
+    ],
+    "senior-serving": [
+      7.0293
+    ],
+    "juvenile-other": [
+      4.4643
+    ],
+    "fatal-other": [
+      4.4643
+    ],
+    "both-types": [],
+    "conflict": [],
+    "body-only": [
+      14.0
+    ],
+    "fixed-missing": [
+      14.0
+    ]
+  },
+  "htmlSHA256": "234791d3db37b8be2c87f9f41d36fa50e7e2678af3e2e08c82103f422dc2c4c8",
+  "windowsEdge104Verified": false,
+  "templateSHA256": "79e17a5375a286f23b383ae95752b0b8247c98b5b7d5d05396f1ba78b22d92df"
+}

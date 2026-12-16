@@ -22,7 +22,7 @@ export function detentionGlyphs(people, { partial = false } = {}) {
   if (!partial && people.some((p) => !["detained", "released"].includes(p.detention)))
     throw Error("피고인별 구속 여부를 확인하세요.");
   return people.map((p) => ({
-    text: p.detention === "detained" ? "O" : p.detention === "released" ? "X" : " ",
+    text: p.detention === "detained" ? "O" : p.detention === "released" ? ({servingSentence:"X(수형)",otherCase:"X(별건구속)"}[p.detentionDetail]||"X") : " ",
     color: p.detention === "detained" ? "red" : "black",
   }));
 }
@@ -362,6 +362,7 @@ export class DefendantParser {
     ].join("\n");
     const birth = residentBirth(identity);
     const named = values("성명", section.lines)[0]?.split("\n")[0];
+    const detention = DetentionParser.assess(section.lines, {caseType});
     return {
       id: crypto.randomUUID?.() ?? Math.random().toString(36),
       name: (named || section.identity)
@@ -375,7 +376,9 @@ export class DefendantParser {
       counsel: CounselParser.parse(section.lines, ocr),
       charges: ChargeParser.parse(section.lines),
       chargesComplete: chargesComplete(section.lines, ocr),
-      detention: DetentionParser.parse(section.lines, {caseType}),
+      detention: detention.status,
+      detentionDetail: detention.detail,
+      detentionIssue: detention.reason || "",
     };
   }
 }
@@ -534,17 +537,36 @@ export class CounselParser {
   }
 }
 export class DetentionParser {
-  static parse(lines, {caseType} = {}) {
+  // Status alone remains the contract for existing callers and legal rules.
+  static parse(lines, options = {}) { return this.assess(lines, options).status; }
+  static assess(lines, {caseType} = {}) {
     const list = values("구속여부", lines);
-    if (!list.length) return caseType === "고정" ? "released" : "unknown";
+    const unknown = reason => ({status:"unknown",detail:null,...(reason?{reason}:{})});
+    if (!list.length) return caseType === "고정" ? {status:"released",detail:null} : unknown();
     const date = "\\d{4}[.년/\\-]\\d{1,2}[.월/\\-]\\d{1,2}[.일]?";
     const detained = new RegExp(`^(?:${date})?구속(?:기소)?(?:[（(](?:${date})?체포[）)])?$`);
     const states = list.map(value => {
-      const s=value.replace(/\s/g, "");
-      if (/^불구속(?:기소)?$/.test(s)) return "released";
-      return detained.test(s) ? "detained" : "unknown";
+      const s=value.normalize("NFC").replace(/\s/g, "");
+      const released=s.includes("불구속"), serving=s.includes("형기종료"), other=s.includes("별건구속");
+      if(serving&&other)return unknown("수형·별건구속 유형이 함께 있어 판정을 보류합니다.");
+      if(released){
+        const remaining=s.replaceAll("불구속","").replaceAll("별건구속","");
+        // Dates are not status evidence: even an omitted/unreadable date must
+        // not invalidate an otherwise explicit special released status.
+        const dateAgnostic=s.replace(/형기종료(?:예정)?일[:：]?[^()（）]*/g,"형기종료")
+          .replace(/(불구속|[（(])[\d.?□�년월일/:：\-]+(?=별건구속)/g,"$1");
+        if(remaining.includes("구속")||/아니|아님|아닌|않|취소|해제|전환/.test(s)||/판독|불명|미상|미정|불상|추정|확인필요|[?□�]/.test(dateAgnostic))
+          return unknown("불구속 표기와 상충하거나 불명확한 구속여부를 확인하세요.");
+        if(serving||other)return {status:"released",detail:serving?"servingSentence":"otherCase"};
+        if(/^불구속(?:기소)?$/.test(s))return {status:"released",detail:null};
+      }
+      return detained.test(s) ? {status:"detained",detail:null} : unknown();
     });
-    return states.every(s => s === states[0]) ? states[0] : "unknown";
+    if(states.some(s=>s.status==="unknown"))return unknown(states.find(s=>s.reason)?.reason);
+    if(new Set(states.map(s=>s.status)).size!==1)return unknown("서로 다른 구속·불구속 표기가 있어 판정을 보류합니다.");
+    const details=[...new Set(states.map(s=>s.detail).filter(Boolean))];
+    if(details.length>1)return unknown("수형·별건구속 유형이 함께 있어 판정을 보류합니다.");
+    return {status:states[0].status,detail:details[0]||null};
   }
 }
 export class ProsecutorParser {
@@ -704,7 +726,7 @@ export function validateDraft(draft) {
       errors.push(prefix + "생년월일 앞 6자리 자동 추출 실패");
     if (!p.charges?.length) errors.push(prefix + "죄명 자동 추출 실패");
     if (p.detention === "unknown")
-      errors.push(prefix + "구속 여부 자동 추출 실패");
+      errors.push(prefix + "구속 여부 자동 추출 실패" + (p.detentionIssue?" · "+p.detentionIssue:""));
     if (p.counsel.status === "needsReview")
       errors.push(prefix + "변호인 기재 상태 자동 추출 실패");
     if (p.counsel.status === "named" && !p.counsel.name?.trim())
