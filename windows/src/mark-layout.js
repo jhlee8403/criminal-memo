@@ -60,3 +60,10 @@ export function fitOverlayMarks(items, textRect, fitRect, metrics) {
   });
   return {fontSize,xScale,runs};
 }
+
+// Retain the identical O/X slots and fit. A probation triangle uses the same
+// measured ink rectangle as an O, with a transparent vector outline.
+export function fitDisqualificationMarks(items,textRect,fitRect,metrics){
+  const layout=fitOverlayMarks(items.map(g=>g.text==='△'?{...g,text:'O'}:g),textRect,fitRect,metrics);
+  return {...layout,runs:layout.runs.map(r=>({...r,text:items[r.index].text}))};
+}

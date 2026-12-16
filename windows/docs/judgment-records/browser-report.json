@@ -1,0 +1,524 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "windowsEdge104Verified": false,
+  "htmlSHA256": "c5d68a3d6ebd41e593445809aa76461905624ba427aa79cef1fd72de153a2240",
+  "cases": [
+    {
+      "id": "single-triangle",
+      "seq": "△",
+      "types": [
+        "probation"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0
+      ],
+      "text": "1.집유중: 2025.10.31. 확정",
+      "oldSeq": "X"
+    },
+    {
+      "id": "concurrent",
+      "seq": "X",
+      "types": [
+        "concurrent"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0
+      ],
+      "text": "1.후단경합: 2025.10.31.확정",
+      "oldSeq": "X"
+    },
+    {
+      "id": "cross-page",
+      "seq": "△",
+      "types": [
+        "probation"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1,
+          2
+        ]
+      ],
+      "warnings": [
+        0
+      ],
+      "text": "1.집유중: 2025.10.31. 확정",
+      "oldSeq": "X"
+    },
+    {
+      "id": "first-triangle",
+      "seq": "△X",
+      "types": [
+        "probation"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0,
+        0
+      ],
+      "text": "1.피고인 김가상 집유중: 2025.10.31. 확정",
+      "oldSeq": "XX"
+    },
+    {
+      "id": "second-triangle",
+      "seq": "X△",
+      "types": [
+        "probation"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0,
+        0
+      ],
+      "text": "1.피고인 이가상 집유중: 2025.10.31. 확정",
+      "oldSeq": "XX"
+    },
+    {
+      "id": "both-triangles",
+      "seq": "△△",
+      "types": [
+        "probation",
+        "probation"
+      ],
+      "dates": [
+        "2025-10-31",
+        "2025-10-31"
+      ],
+      "records": 2,
+      "evidencePages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0,
+        0
+      ],
+      "text": "1.피고인 김가상 집유중: 2025.10.31. 확정\n2.피고인 이가상 집유중: 2025.10.31. 확정",
+      "oldSeq": "XX"
+    },
+    {
+      "id": "mixed",
+      "seq": "OX△",
+      "types": [
+        "probation"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0,
+        0,
+        0
+      ],
+      "text": "1.피고인 김가상 누범: 2024.8.15. 집행종료\n2.피고인 박가상 집유중: 2025.10.31. 확정",
+      "oldSeq": "OXX"
+    },
+    {
+      "id": "priority",
+      "seq": "O",
+      "types": [
+        "probation",
+        "concurrent"
+      ],
+      "dates": [
+        "2025-10-31",
+        "2025-10-31"
+      ],
+      "records": 2,
+      "evidencePages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0
+      ],
+      "text": "1.집유중: 2025.10.31. 확정\n2.후단경합: 2025.10.31.확정\n3.누범: 2024.8.15. 집행종료",
+      "oldSeq": "O"
+    },
+    {
+      "id": "no-active",
+      "seq": "X",
+      "types": [],
+      "dates": [],
+      "records": 0,
+      "evidencePages": [],
+      "warnings": [
+        0
+      ],
+      "text": "",
+      "oldSeq": "X"
+    },
+    {
+      "id": "no-finality",
+      "seq": "X",
+      "types": [],
+      "dates": [],
+      "records": 0,
+      "evidencePages": [],
+      "warnings": [
+        2
+      ],
+      "text": "",
+      "oldSeq": "X"
+    },
+    {
+      "id": "no39",
+      "seq": "X",
+      "types": [],
+      "dates": [],
+      "records": 0,
+      "evidencePages": [],
+      "warnings": [
+        0
+      ],
+      "text": "",
+      "oldSeq": "X"
+    },
+    {
+      "id": "article-spacing",
+      "seq": "X",
+      "types": [
+        "concurrent"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0
+      ],
+      "text": "1.후단경합: 2025.10.31.확정",
+      "oldSeq": "X"
+    },
+    {
+      "id": "second-concurrent",
+      "seq": "XX",
+      "types": [
+        "concurrent"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0,
+        0
+      ],
+      "text": "1.피고인 이가상 후단경합: 2025.10.31.확정",
+      "oldSeq": "XX"
+    },
+    {
+      "id": "unknown-slot",
+      "seq": " △",
+      "types": [
+        "probation"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0,
+        0
+      ],
+      "text": "1.피고인 이가상 집유중: 2025.10.31. 확정",
+      "oldSeq": " X"
+    },
+    {
+      "id": "multiple",
+      "seq": "X",
+      "types": [
+        "concurrent",
+        "concurrent"
+      ],
+      "dates": [
+        "2025-10-31",
+        "2024-09-01"
+      ],
+      "records": 2,
+      "evidencePages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0
+      ],
+      "text": "1.후단경합: 2025.10.31.확정\n2.후단경합: 2024.9.1.확정",
+      "oldSeq": "X"
+    },
+    {
+      "id": "same-date-distinct",
+      "seq": "X",
+      "types": [
+        "concurrent",
+        "concurrent"
+      ],
+      "dates": [
+        "2025-10-31",
+        "2025-10-31"
+      ],
+      "records": 2,
+      "evidencePages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0
+      ],
+      "text": "1.후단경합: 2025.10.31.확정\n2.후단경합: 2025.10.31.확정",
+      "oldSeq": "X"
+    },
+    {
+      "id": "none",
+      "seq": "X",
+      "types": [],
+      "dates": [],
+      "records": 0,
+      "evidencePages": [],
+      "warnings": [
+        0
+      ],
+      "text": "",
+      "oldSeq": "X"
+    },
+    {
+      "id": "shared-unknown",
+      "seq": "  ",
+      "types": [],
+      "dates": [],
+      "records": 0,
+      "evidencePages": [],
+      "warnings": [
+        1,
+        0
+      ],
+      "text": "",
+      "oldSeq": "  "
+    },
+    {
+      "id": "dense",
+      "seq": "O",
+      "types": [
+        "probation",
+        "concurrent",
+        "probation",
+        "concurrent",
+        "probation",
+        "concurrent",
+        "probation",
+        "concurrent",
+        "probation",
+        "concurrent",
+        "probation",
+        "concurrent",
+        "probation",
+        "concurrent",
+        "probation",
+        "concurrent"
+      ],
+      "dates": [
+        "2025-01-03",
+        "2025-01-03",
+        "2025-02-03",
+        "2025-02-03",
+        "2025-03-03",
+        "2025-03-03",
+        "2025-04-03",
+        "2025-04-03",
+        "2025-05-03",
+        "2025-05-03",
+        "2025-06-03",
+        "2025-06-03",
+        "2025-07-03",
+        "2025-07-03",
+        "2025-08-03",
+        "2025-08-03"
+      ],
+      "records": 16,
+      "evidencePages": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0
+      ],
+      "text": "1.집유중: 2025.1.3. 확정\n2.후단경합: 2025.1.3.확정\n3.집유중: 2025.2.3. 확정\n4.후단경합: 2025.2.3.확정\n5.집유중: 2025.3.3. 확정\n6.후단경합: 2025.3.3.확정\n7.집유중: 2025.4.3. 확정\n8.후단경합: 2025.4.3.확정\n9.집유중: 2025.5.3. 확정\n10.후단경합: 2025.5.3.확정\n11.집유중: 2025.6.3. 확정\n12.후단경합: 2025.6.3.확정\n13.집유중: 2025.7.3. 확정\n14.후단경합: 2025.7.3.확정\n15.집유중: 2025.8.3. 확정\n16.후단경합: 2025.8.3.확정\n17.누범: 2024.8.15. 집행종료",
+      "oldSeq": "O"
+    }
+  ],
+  "realSamples": [
+    {
+      "id": "real-0",
+      "seq": "△",
+      "types": [
+        "probation"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1,
+          2
+        ]
+      ],
+      "warnings": [
+        0
+      ]
+    },
+    {
+      "id": "real-1",
+      "seq": "X",
+      "types": [
+        "concurrent"
+      ],
+      "dates": [
+        "2025-10-31"
+      ],
+      "records": 1,
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "warnings": [
+        0
+      ]
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "passed": true,
+  "executionRuns": [
+    {
+      "validatedCases": 17
+    },
+    {
+      "validatedCases": 2,
+      "realSamples": 2
+    }
+  ]
+}

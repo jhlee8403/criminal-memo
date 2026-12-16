@@ -1,3 +1,5 @@
+import {assessJudgmentRecords} from './judgment-records.js';
+export {criminalRecordText,disqualificationGlyphs} from './judgment-records.js';
 import {assessRecidivism} from "./recidivism.js";
 export {recidivismGlyphs,recidivismText} from "./recidivism.js";
 // Pure business rules: no browser, filesystem or network dependencies.
@@ -673,6 +675,8 @@ export class IndictmentParser {
     };
     assignChargeAttribution(draft,sections,document.usedOCR,lines);
     draft.recidivism=assessRecidivism(document,draft.defendants);
+    draft.judgmentRecords=assessJudgmentRecords(document,draft.defendants);
+    draft.judgmentRecords.forEach((entry,i)=>entry.warnings.forEach(w=>draft.warnings.push(`피고인 ${i+1}: 판결확정 전력 · ${w}`)));
     draft.recidivism.forEach((entry,i)=>entry.warnings.forEach(w=>draft.warnings.push(`피고인 ${i+1}: 누범 전력 · ${w}`)));
     if (!draft.defendants.length)
       draft.warnings.push("피고인 이름을 자동 추출하지 못했습니다.");

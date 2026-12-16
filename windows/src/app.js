@@ -61,8 +61,8 @@ async function preview(){
       `소년: ${core.juvenileGlyphs(d).map(g=>g.text).join('')}`,`국참(지정 죄명 자동 분류): ${core.juryGlyphs(d).map(g=>g.text).join('').trim()||'보류'}`,
       `필요적국선: ${core.mandatoryGlyphs(d).map(g=>g.text).join('')}`,
       ...d.defendants.map((p,i)=>`피고인 ${i+1} 분류 · 필요적국선: ${core.mandatoryAssessment(p,d.filingDate).glyph.text.trim()||'보류'} / 국참: ${core.juryGlyphs({defendants:[p]})[0].text.trim()||'보류'}`),
-      `집유결격자(누범 조건): ${core.recidivismGlyphs(d).map(g=>g.text).join('')}`,
-      core.recidivismText(d),...core.classificationWarnings(d),...d.warnings];
+      `집유결격자(누범 O/X·집유중 △): ${core.disqualificationGlyphs(d).map(g=>g.text).join('')}`,
+      core.criminalRecordText(d),...core.classificationWarnings(d),...d.warnings];
     for(const text of lines){const p=document.createElement('p');p.textContent=text;$('people').append(p);}
   }
   $('rawText').textContent=entry?.rawText||'';

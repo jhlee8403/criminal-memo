@@ -1,6 +1,8 @@
 # Criminal Memo — 회사 폴더 대체 저장·고정사건 변호인 시험판
 
-최신 수정: [죄명별 확인 문구·왼쪽 정렬 PDF 검증](docs/CHARGE_CHECK_NOTES_VALIDATION.md).
+최신 수정: [집유중·후단경합 전과 및 피고인별 세모 PDF 검증](docs/JUDGMENT_RECORDS_VALIDATION.md).
+
+이전 수정: [죄명별 확인 문구·왼쪽 정렬 PDF 검증](docs/CHARGE_CHECK_NOTES_VALIDATION.md).
 
 이전 수정: [모든 메모 날짜 YYYY.M.D. 표시 통일 검증](docs/DATE_DISPLAY_VALIDATION.md).
 

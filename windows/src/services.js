@@ -3,7 +3,7 @@ import {formatMemoDate} from './date-display.js';
 import { PDFDocument, rgb, pushGraphicsState, popGraphicsState, scale } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import Tesseract from "tesseract.js";
-import { fitOverlayMarks, markFontMetrics, markTextRects, markFitRects } from "./mark-layout.js";
+import { fitOverlayMarks, fitDisqualificationMarks, markFontMetrics, markTextRects, markFitRects } from "./mark-layout.js";
 import { assessFirstHearing } from "./first-hearing.js";
 import {
   counselText,
@@ -14,7 +14,7 @@ import {
   juryGlyph,
   complaintMarks,
   mandatoryGlyphs, juryGlyphs, memoChargeLines,
-  redactResidentNumbers, recidivismGlyphs, recidivismText,
+  redactResidentNumbers, criminalRecordText, disqualificationGlyphs,
 } from "./core.js";
 export const bytes = (b64) =>
   Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
@@ -265,7 +265,7 @@ export class MemoPDFRenderer {
       throw Error(`${key}: 내용이 칸을 넘습니다. 줄여 주세요.`);
     };
     draw(caseNumber, "caseNumber");
-    draw(recidivismText(draft), "records");
+    draw(criminalRecordText(draft), "records");
     draw(numbered(draft.defendants.map((p) => p.name)), "defendants");
     draw(
       numbered(memoChargeLines(draft)),
@@ -313,8 +313,13 @@ export class MemoPDFRenderer {
     }
     const markMetrics=markFontMetrics(fontkit.create(fontData));
     const drawOverlay=(items,key)=>{
-      const layout=fitOverlayMarks(items,markTextRects[key],boxes[key],markMetrics);
+      const layout=(key==='disqualification'?fitDisqualificationMarks:fitOverlayMarks)(items,markTextRects[key],boxes[key],markMetrics);
       for(const run of layout.runs){
+        if(run.text==='△'){
+          const [x,y,w,h]=run.inkRect,points=[[x+w/2,height-y],[x+w,height-y-h],[x,height-y-h]];
+          for(let i=0;i<3;i++)page.drawLine({start:{x:points[i][0],y:points[i][1]},end:{x:points[(i+1)%3][0],y:points[(i+1)%3][1]},thickness:.9,color:rgb(1,0,0)});
+          continue;
+        }
         // Scale only this mark horizontally; retain the surrounding page state.
         page.pushOperators(pushGraphicsState(),scale(layout.xScale,1));
         page.drawText(run.text,{
@@ -328,7 +333,7 @@ export class MemoPDFRenderer {
     drawOverlay(juvenileGlyphs(draft),'juvenile');
     drawOverlay(juryGlyphs(draft),'jury');
     drawOverlay(mandatoryGlyphs(draft),'mandatory');
-    drawOverlay(recidivismGlyphs(draft),'disqualification');
+    drawOverlay(disqualificationGlyphs(draft),'disqualification');
     const checkNotes=fitChargeCheckNotes(chargeCheckNotes(draft),(text,size)=>font.widthOfTextAtSize(text,size));
     for(const line of checkNotes.lines)page.drawText(line.text,{
       x:line.x,y:height-line.baseline,size:checkNotes.fontSize,font,color:rgb(1,0,0),

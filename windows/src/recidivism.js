@@ -33,7 +33,7 @@ export function assessArticle35(value){
   if(/[?□�]|판독|불명|미상|생략|적용(?:하지|되지)|제외|삭제|\.{2,}|…|등$/.test(s))return 'unknown';
   return article?'yes':any?'no':'unknown';
 }
-function legalAssessments(header,defs){
+function legalAssessments(header,defs,assessLaw=assessArticle35){
   const fields=[];let owner=null,current=null;
   const finish=()=>{if(current){fields.push(current);current=null;}};
   for(const row of header){
@@ -52,13 +52,13 @@ function legalAssessments(header,defs){
     const scoped=f.parts.some(p=>ownersIn(p,defs).length&&/[:：]/.test(p));
     if(scoped){
       let scope=[];let parts=[];
-      const flush=()=>{if(!parts.length)return;if(scope.length)for(const i of scope)assigned[i].push({state:assessArticle35(parts.join('\n')),evidence:location(f.rows)});else ambiguous=true;parts=[];};
+      const flush=()=>{if(!parts.length)return;if(scope.length)for(const i of scope)assigned[i].push({state:assessLaw(parts.join('\n')),evidence:location(f.rows)});else ambiguous=true;parts=[];};
       for(const part of f.parts.filter(p=>p.trim())){const r=ownersIn(part,defs);if(/[:：]/.test(part)){flush();scope=r;parts.push(part.replace(/^.*?[:：]/,''));}else parts.push(part);}flush();continue;
     }
     if(!all&&!refs.length&&(/[:：]|피\s*고\s*인/.test(value))){ambiguous=true;continue;}
     const indices=all?defs.map((_,i)=>i):refs.length===1?refs:defs.length===1?[0]:f.owner!==null&&(f.owner<defs.length-1||allHaveLocal)?[f.owner]:[];
     if(!indices.length){ambiguous=true;continue;}
-    for(const i of indices)assigned[i].push({state:assessArticle35(value.replace(/^.*?[:：]/,'')),evidence:location(f.rows)});
+    for(const i of indices)assigned[i].push({state:assessLaw(value.replace(/^.*?[:：]/,'')),evidence:location(f.rows)});
   }
   return defs.map((_,i)=>{const entries=assigned[i];return {state:entries.some(e=>e.state==='yes')?'yes':entries.length&&!ambiguous&&entries.every(e=>e.state==='no')?'no':'unknown',evidence:entries.map(e=>e.evidence)};});
 }
@@ -129,3 +129,10 @@ export function recidivismText(draft){
     return `${i+1}.${draft.defendants.length>1?'피고인 '+entry.defendantName+' ':''}누범: ${formatMemoDate(r.date)} ${r.label}`;
   }).join('\n');
 }
+
+// Shared evidence boundaries and ownership; existing recidivism decisions stay independent.
+export function recordContext(document,defs,assessLaw=assessArticle35){
+  const rows=rowsOf(document),start=rows.findIndex(r=>bodyHeading(r.text));
+  return {laws:legalAssessments(start<0?rows:rows.slice(0,start),defs,assessLaw),blocks:start<0?[]:historyBlocks(rows.slice(start+1),defs)};
+}
+export {ownersIn,location,datePattern,validDate};
