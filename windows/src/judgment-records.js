@@ -1,5 +1,6 @@
 import {recordContext,ownersIn,location,datePattern,validDate,recidivismGlyphs} from './recidivism.js';
 import {formatMemoDate} from './date-display.js';
+import {individualLawAssessments} from './individual-laws.js';
 const compact=s=>String(s).normalize('NFC').replace(/\s/g,'');
 export function assessArticle39(value){
   const s=compact(value);let law=null,any=false,yes=false;
@@ -53,7 +54,8 @@ export function judgmentFinalities(block,defs){
   return {found,warnings};
 }
 export function assessJudgmentRecords(document,defs){
-  const {laws,blocks}=recordContext(document,defs,assessArticle39);
+  const {header,blocks}=recordContext(document,defs,null);
+  const laws=individualLawAssessments(header,defs,assessArticle39);
   const extracted=blocks.map((b,blockIndex)=>{const e=judgmentFinalities(b,defs);return {...e,found:e.found.map(r=>({...r,blockIndex}))};});
   const raw=extracted.flatMap(e=>e.found),issues=extracted.flatMap(e=>e.warnings);
   return defs.map((p,i)=>{
@@ -66,7 +68,7 @@ export function assessJudgmentRecords(document,defs){
       }
     }
     if(laws[i].state==='yes'&&!records.some(r=>r.type==='concurrent'))warnings.push('형법 제39조 제1항은 확인되었으나 해당 피고인의 판결확정일을 확인하지 못했습니다.');
-    if(laws[i].state==='unknown'&&raw.some(r=>r.owner===i))warnings.push('형법 제39조 제1항의 적용·귀속을 확인하지 못해 후단경합 기재를 보류합니다.');
+    if(laws[i].state==='unknown')warnings.push(laws[i].reason+' 후단경합 기재를 보류합니다.');
     return {defendantId:p.id,defendantName:p.name,article39:laws[i],records,warnings:[...new Set(warnings)]};
   });
 }

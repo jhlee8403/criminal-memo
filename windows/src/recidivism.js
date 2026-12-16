@@ -133,6 +133,7 @@ export function recidivismText(draft){
 // Shared evidence boundaries and ownership; existing recidivism decisions stay independent.
 export function recordContext(document,defs,assessLaw=assessArticle35){
   const rows=rowsOf(document),start=rows.findIndex(r=>bodyHeading(r.text));
-  return {laws:legalAssessments(start<0?rows:rows.slice(0,start),defs,assessLaw),blocks:start<0?[]:historyBlocks(rows.slice(start+1),defs)};
+  const header=start<0?rows:rows.slice(0,start);
+  return {header,laws:assessLaw?legalAssessments(header,defs,assessLaw):undefined,blocks:start<0?[]:historyBlocks(rows.slice(start+1),defs)};
 }
 export {ownersIn,location,datePattern,validDate};

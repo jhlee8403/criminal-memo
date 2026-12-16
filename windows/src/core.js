@@ -676,6 +676,7 @@ export class IndictmentParser {
     assignChargeAttribution(draft,sections,document.usedOCR,lines);
     draft.recidivism=assessRecidivism(document,draft.defendants);
     draft.judgmentRecords=assessJudgmentRecords(document,draft.defendants);
+    draft.judgmentRecords.forEach((entry,i)=>{draft.defendants[i].applicableLaws=[...entry.article39.values];});
     draft.judgmentRecords.forEach((entry,i)=>entry.warnings.forEach(w=>draft.warnings.push(`피고인 ${i+1}: 판결확정 전력 · ${w}`)));
     draft.recidivism.forEach((entry,i)=>entry.warnings.forEach(w=>draft.warnings.push(`피고인 ${i+1}: 누범 전력 · ${w}`)));
     if (!draft.defendants.length)

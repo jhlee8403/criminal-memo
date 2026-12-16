@@ -1,0 +1,312 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "htmlSHA256": "6d4bb8757702744bf50531cd9fe1a791ba2c48d0324e15e13512008e09eb8f8f",
+  "windowsEdge104Verified": false,
+  "cases": [
+    {
+      "id": "single",
+      "people": 1,
+      "charges": [
+        [
+          "절도"
+        ]
+      ],
+      "laws": [
+        [
+          "형법 제298조, 제39조 제1항"
+        ]
+      ],
+      "states": [
+        "yes"
+      ],
+      "concurrentCounts": [
+        1
+      ],
+      "beforeCounts": [
+        1
+      ],
+      "seq": "X",
+      "text": "1.후단경합: 2025.1.8.확정",
+      "changed": false
+    },
+    {
+      "id": "two-first",
+      "people": 2,
+      "charges": [
+        [
+          "절도"
+        ],
+        [
+          "폭행"
+        ]
+      ],
+      "laws": [
+        [
+          "형법 제298조, 제39조 제1항"
+        ],
+        [
+          "형법 제260조"
+        ]
+      ],
+      "states": [
+        "yes",
+        "no"
+      ],
+      "concurrentCounts": [
+        1,
+        0
+      ],
+      "beforeCounts": [
+        1,
+        0
+      ],
+      "seq": "XX",
+      "text": "1.피고인 김가상 후단경합: 2025.1.8.확정",
+      "changed": false
+    },
+    {
+      "id": "two-second",
+      "people": 2,
+      "charges": [
+        [
+          "절도"
+        ],
+        [
+          "폭행"
+        ]
+      ],
+      "laws": [
+        [
+          "형법 제260조"
+        ],
+        [
+          "형법 제298조, 제39조 제1항"
+        ]
+      ],
+      "states": [
+        "no",
+        "yes"
+      ],
+      "concurrentCounts": [
+        0,
+        1
+      ],
+      "beforeCounts": [
+        0,
+        1
+      ],
+      "seq": "XX",
+      "text": "1.피고인 이가상 후단경합: 2025.2.8.확정",
+      "changed": false
+    },
+    {
+      "id": "three",
+      "people": 3,
+      "charges": [
+        [
+          "절도"
+        ],
+        [
+          "폭행"
+        ],
+        [
+          "특수상해"
+        ]
+      ],
+      "laws": [
+        [
+          "형법 제298조, 제39조 제1항"
+        ],
+        [
+          "형법 제260조"
+        ],
+        [
+          "형법 제298조, 제39조 제1항"
+        ]
+      ],
+      "states": [
+        "yes",
+        "no",
+        "yes"
+      ],
+      "concurrentCounts": [
+        1,
+        0,
+        1
+      ],
+      "beforeCounts": [
+        1,
+        0,
+        1
+      ],
+      "seq": "XXX",
+      "text": "1.피고인 김가상 후단경합: 2025.1.8.확정\n2.피고인 박가상 후단경합: 2025.3.8.확정",
+      "changed": false
+    },
+    {
+      "id": "missing-first",
+      "people": 2,
+      "charges": [
+        [
+          "절도"
+        ],
+        [
+          "폭행"
+        ]
+      ],
+      "laws": [
+        [],
+        [
+          "형법 제298조, 제39조 제1항"
+        ]
+      ],
+      "states": [
+        "unknown",
+        "yes"
+      ],
+      "concurrentCounts": [
+        0,
+        1
+      ],
+      "beforeCounts": [
+        0,
+        0
+      ],
+      "seq": "  ",
+      "text": "1.피고인 이가상 후단경합: 2025.2.8.확정",
+      "changed": true
+    },
+    {
+      "id": "missing-middle",
+      "people": 3,
+      "charges": [
+        [
+          "절도"
+        ],
+        [
+          "폭행"
+        ],
+        [
+          "특수상해"
+        ]
+      ],
+      "laws": [
+        [
+          "형법 제298조, 제39조 제1항"
+        ],
+        [],
+        [
+          "형법 제298조, 제39조 제1항"
+        ]
+      ],
+      "states": [
+        "yes",
+        "unknown",
+        "yes"
+      ],
+      "concurrentCounts": [
+        1,
+        0,
+        1
+      ],
+      "beforeCounts": [
+        1,
+        0,
+        0
+      ],
+      "seq": "   ",
+      "text": "1.피고인 김가상 후단경합: 2025.1.8.확정\n2.피고인 박가상 후단경합: 2025.3.8.확정",
+      "changed": true
+    },
+    {
+      "id": "broken-identity",
+      "people": 3,
+      "charges": [
+        [
+          "절도"
+        ],
+        [
+          "폭행"
+        ],
+        [
+          "특수상해"
+        ]
+      ],
+      "laws": [
+        [
+          "형법 제260조"
+        ],
+        [],
+        [
+          "형법 제298조, 제39조 제1항"
+        ]
+      ],
+      "states": [
+        "no",
+        "unknown",
+        "yes"
+      ],
+      "concurrentCounts": [
+        0,
+        0,
+        1
+      ],
+      "beforeCounts": [
+        0,
+        0,
+        1
+      ],
+      "seq": "XXX",
+      "text": "1.피고인 박가상 후단경합: 2025.3.8.확정",
+      "changed": true
+    },
+    {
+      "id": "mixed-marks",
+      "people": 3,
+      "charges": [
+        [
+          "절도"
+        ],
+        [
+          "폭행"
+        ],
+        [
+          "특수상해"
+        ]
+      ],
+      "laws": [
+        [
+          "형법 제35조"
+        ],
+        [
+          "형법 제298조, 제39조 제1항"
+        ],
+        [
+          "형법 제260조"
+        ]
+      ],
+      "states": [
+        "no",
+        "yes",
+        "no"
+      ],
+      "concurrentCounts": [
+        0,
+        1,
+        0
+      ],
+      "beforeCounts": [
+        0,
+        1,
+        0
+      ],
+      "seq": "O△X",
+      "text": "1.피고인 김가상 누범: 2024.8.15. 집행종료\n2.피고인 이가상 집유중: 2025.2.8. 확정\n3.피고인 이가상 후단경합: 2025.2.8.확정",
+      "changed": false
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "passed": true
+}
