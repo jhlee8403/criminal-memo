@@ -1,0 +1,115 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "windowsEdge104Verified": false,
+  "htmlSHA256": "39682e8e9611804c9652a5548d0f3e35cdf5119cc891c4da1a64cedfb7578f1a",
+  "cases": [
+    {
+      "id": "reported",
+      "text": "1.피고인 이가상 후단경합가능성",
+      "beforeText": "1.피고인 이가상 후단경합가능성",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [],
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "판결 확정 표현과 직접 연결된 유효한 확정일을 확인하지 못했습니다."
+        ],
+        []
+      ]
+    },
+    {
+      "id": "four-types",
+      "text": "1.피고인 김가상 누범: 2025.9.24. 집행종료\n2.피고인 이가상 집유중: 2025.10.31. 확정\n3.피고인 박가상 후단경합: 2025.10.31.확정\n4.피고인 최가상 후단경합가능성",
+      "beforeText": "1.피고인 김가상 누범: 2025.9.24. 집행종료\n2.피고인 이가상 집유중: 2025.10.31. 확정\n3.피고인 박가상 후단경합: 2025.10.31.확정\n4.피고인 최가상 후단경합가능성",
+      "glyphs": "O△XX",
+      "beforeGlyphs": "O△XX",
+      "same": false,
+      "records": [
+        [],
+        [
+          "probation"
+        ],
+        [
+          "concurrent"
+        ],
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "single",
+      "text": "1.후단경합가능성",
+      "beforeText": "1.후단경합가능성",
+      "glyphs": "X",
+      "beforeGlyphs": "X",
+      "same": true,
+      "records": [
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        []
+      ],
+      "beforeWarnings": [
+        []
+      ]
+    },
+    {
+      "id": "unknown-object",
+      "text": "",
+      "beforeText": "",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [],
+        []
+      ],
+      "warnings": [
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ],
+      "beforeWarnings": [
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ]
+    }
+  ],
+  "realSamples": [],
+  "externalRequests": [],
+  "errors": [],
+  "passed": true
+}

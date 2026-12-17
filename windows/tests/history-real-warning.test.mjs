@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {IndictmentParser,criminalRecordText,disqualificationGlyphs} from '../src/core.js';import {historyDocument,reportedHistory} from './history-fixtures.mjs';
+const parse=(h,l=['형법 제329조'])=>IndictmentParser.parse(historyDocument(h,l.length,l));
+const final='피고인 김가상은 2025.2.3. 징역 1년을 선고받고 그 판결이 확정되었다.';
+const dateWarnings=d=>d.judgmentRecords.flatMap(e=>e.warnings).filter(w=>/확정일|확정 표현/.test(w));
+test('reported history has correct second owner and no irrelevant date warnings',()=>{const d=IndictmentParser.parse(historyDocument(reportedHistory));assert.equal(criminalRecordText(d),'1.피고인 이가상 후단경합가능성');assert.deepEqual(d.judgmentRecords.map(e=>e.warnings),[[],[]]);assert.equal(disqualificationGlyphs(d).map(g=>g.text).join(''),'XX');});
+test('past finality no39 no current probation no date warning',()=>assert.deepEqual(dateWarnings(parse(final)),[]));
+test('article39 missing finality date still warns',()=>assert.ok(dateWarnings(parse(final,['형법 제39조 제1항'])).length));
+test('current probation missing finality date still warns',()=>assert.ok(dateWarnings(parse(final.replace('확정되었다','확정되어 현재 집행유예 기간 중이다'))).length));
+test('standalone current probation missing finality still warns',()=>assert.ok(parse('현재 집행유예 기간 중이다.').judgmentRecords[0].warnings.some(w=>w.includes('확정일'))));
+test('unreadable law still warns',()=>assert.ok(parse(final,['판독 불명']).judgmentRecords[0].warnings.some(w=>w.includes('적용법조'))));
+test('no35 unrelated execution date failure not surfaced',()=>assert.deepEqual(parse('피고인 김가상은 그 형의 집행을 종료하였다.').recidivism[0].warnings,[]));
+test('article35 missing execution date still warns',()=>assert.ok(parse('피고인 김가상은 그 형의 집행을 종료하였다.',['형법 제35조']).recidivism[0].warnings.length));
+test('unknown35 legal warning preserved',()=>assert.ok(parse('피고인 김가상은 그 형의 집행을 종료하였다.',['판독 불명']).recidivism[0].warnings.some(w=>w.includes('형법 제35조'))));
+test('missing dates do not leak between defendants or need39 for pending',()=>{const d=parse('피고인 김가상은 2025.2.3. 징역형을 선고받고 판결이 확정되었고, 피고인 이가상은 항소심 계속 중이다.',['형법 제329조','형법 제329조']);assert.equal(criminalRecordText(d),'1.피고인 이가상 후단경합가능성');assert.deepEqual(dateWarnings(d),[]);});
+test('past invalid finality and later current probation remain independent',()=>{const d=parse(final+' 피고인 김가상은 2024.1.2. 징역형을 선고받고 2024.2.3. 위 판결이 확정되어 현재 집행유예 기간 중이다.');assert.equal(criminalRecordText(d),'1.집유중: 2024.2.3. 확정');assert.deepEqual(dateWarnings(d),[]);});
+import fs from 'node:fs';import {execFileSync} from 'node:child_process';
+for(const file of ['history-subjects.js','pending-records.js','core.js','individual-laws.js','services.js','app.js','detention-layout.js','mark-layout.js','date-display.js'])test('unchanged production path '+file,()=>assert.equal(fs.readFileSync(new URL('../src/'+file,import.meta.url),'utf8'),execFileSync('git',['show','94604f3:windows/src/'+file],{encoding:'utf8'})));

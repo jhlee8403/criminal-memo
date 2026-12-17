@@ -1,0 +1,154 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "windowsEdge104Verified": false,
+  "htmlSHA256": "39682e8e9611804c9652a5548d0f3e35cdf5119cc891c4da1a64cedfb7578f1a",
+  "cases": [
+    {
+      "id": "before-text",
+      "phase": "before",
+      "forceOCR": false,
+      "usedOCR": false,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "no",
+        "no"
+      ],
+      "scopeOwners": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "pendingOwners": [
+        1
+      ],
+      "outputCorrect": true,
+      "outputEmpty": false,
+      "dateWarningCount": 1,
+      "attributionWarningCount": 0,
+      "glyphs": "XX",
+      "recordOwnerIndexes": [
+        1
+      ]
+    },
+    {
+      "id": "before-ocr",
+      "phase": "before",
+      "forceOCR": true,
+      "usedOCR": true,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "no",
+        "no"
+      ],
+      "scopeOwners": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "pendingOwners": [
+        1
+      ],
+      "outputCorrect": true,
+      "outputEmpty": false,
+      "dateWarningCount": 1,
+      "attributionWarningCount": 0,
+      "glyphs": "XX",
+      "recordOwnerIndexes": [
+        1
+      ]
+    },
+    {
+      "id": "after-text",
+      "phase": "after",
+      "forceOCR": false,
+      "usedOCR": false,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "no",
+        "no"
+      ],
+      "scopeOwners": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "pendingOwners": [
+        1
+      ],
+      "outputCorrect": true,
+      "outputEmpty": false,
+      "dateWarningCount": 0,
+      "attributionWarningCount": 0,
+      "glyphs": "XX",
+      "recordOwnerIndexes": [
+        1
+      ]
+    },
+    {
+      "id": "after-ocr",
+      "phase": "after",
+      "forceOCR": true,
+      "usedOCR": true,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "no",
+        "no"
+      ],
+      "scopeOwners": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "pendingOwners": [
+        1
+      ],
+      "outputCorrect": true,
+      "outputEmpty": false,
+      "dateWarningCount": 0,
+      "attributionWarningCount": 0,
+      "glyphs": "XX",
+      "recordOwnerIndexes": [
+        1
+      ]
+    },
+    {
+      "id": "older-reference-text",
+      "phase": "older-reference",
+      "forceOCR": false,
+      "usedOCR": false,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "no",
+        "no"
+      ],
+      "outputCorrect": false,
+      "outputEmpty": true,
+      "dateWarningCount": 1,
+      "attributionWarningCount": 2,
+      "glyphs": "XX",
+      "recordOwnerIndexes": []
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "passed": true
+}

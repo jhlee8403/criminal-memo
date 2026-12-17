@@ -122,7 +122,7 @@ export function assessRecidivism(document,defs){
     const unique=new Map();for(const rec of raw.filter(r=>r.owner===i))!unique.has(rec.date+'|'+rec.type)&&unique.set(rec.date+'|'+rec.type,rec);
     const records=laws[i].state==='yes'&&(defs.length===1||p.name?.trim())?[...unique.values()].map(({owner,...rec})=>({...rec,defendantId:p.id,defendantName:p.name})):[];
     const status=records.length?'yes':laws[i].state==='no'?'no':'unknown';
-    const warnings=issues.filter(w=>w.owner===null||w.owner===i).map(w=>w.reason);
+    const warnings=issues.filter(w=>laws[i].state==='yes'&&(w.owner===null||w.owner===i)).map(w=>w.reason);
     if(defs.length>1&&!p.name?.trim()&&laws[i].state==='yes')warnings.push('피고인 이름을 확인하지 못해 전과 기재를 보류합니다.');
     if(status==='unknown')warnings.push(laws[i].state==='unknown'?'적용법조의 형법 제35조 적용·귀속을 확인하지 못했습니다.':'형법 제35조는 확인되었으나 범죄전력의 종료·경과일을 확정하지 못했습니다.');
     return {defendantId:p.id,defendantName:p.name,article35:laws[i],status,records,warnings:[...new Set(warnings)],historyEvidence:blocks.map(b=>location(b.rows))};

@@ -40,7 +40,9 @@ function scopedJudgmentFinalities(block,defs){
     const previous=dates.filter(d=>d.index>=start&&d.index<date?.index).at(-1);
     const alternatives=previous&&/또는|내지|부터|사이/.test(s.slice(previous.index,date.index));
     if(owner===null||!linked||!affirmative||alternatives||!validDate(+date?.[1],+date?.[2],+date?.[3])){
-      warnings.push({owner,reason:owner===null?'판결확정 전력의 피고인 귀속을 확인하지 못했습니다.':'판결 확정 표현과 직접 연결된 유효한 확정일을 확인하지 못했습니다.',evidence:location(block.rows)});continue;
+      const following=s.slice(end).split(/다[.。]/)[0];
+      const probationRelevant=[...following.matchAll(probation)].some(p=>!/선고|확정|가석방|종료|(?:19|20)\d{2}[.년/-]/.test(following.slice(0,p.index))&&!doubtful.test(following.slice(p.index+p[0].length,p.index+p[0].length+20).split(/[.。]/)[0]));
+      warnings.push({owner,probationRelevant,reason:owner===null?'판결확정 전력의 피고인 귀속을 확인하지 못했습니다.':'판결 확정 표현과 직접 연결된 유효한 확정일을 확인하지 못했습니다.',evidence:location(block.rows)});continue;
     }
     // Distinct sentencing dates/courts/offenses keep different judgments separate,
     // while a repeated transcription of the same judgment is deduplicated.
@@ -57,17 +59,17 @@ function scopedJudgmentFinalities(block,defs){
     found.push({owner,date:[date[1],date[2].padStart(2,'0'),date[3].padStart(2,'0')].join('-'),judgmentKey:identity,active,index:(block.sourceOffset||0)+date.index,evidence:location(evidenceRows),probationEvidence:active?location(activeRows):undefined});
   }
   // A stated active probation without a connected finality date is a warning, not a guessed date.
-  if([...s.matchAll(probation)].length&&!found.some(f=>f.active))warnings.push({owner:subject(s,block,defs),reason:'집행유예 기간 중 문구는 있으나 해당 판결의 확정일을 확인하지 못했습니다.',evidence:location(block.rows)});
+  if([...s.matchAll(probation)].length&&!found.some(f=>f.active))warnings.push({owner:subject(s,block,defs),probationRelevant:true,reason:'집행유예 기간 중 문구는 있으나 해당 판결의 확정일을 확인하지 못했습니다.',evidence:location(block.rows)});
   return {found,warnings};
 }
 export function assessJudgmentRecords(document,defs){
   const {header,blocks}=recordContext(document,defs,null);
   const laws=individualLawAssessments(header,defs,assessArticle39);
-  const extracted=blocks.map((b,blockIndex)=>{const e=judgmentFinalities(b,defs);return {...e,found:e.found.map(r=>({...r,blockIndex}))};});
+  const extracted=blocks.map((b,blockIndex)=>{const e=judgmentFinalities(b,defs);return {...e,warnings:e.warnings.map(w=>({...w,source:'finality'})),found:e.found.map(r=>({...r,blockIndex}))};});
   const pending=pendingHistoryBlocks(document,defs).map((b,blockIndex)=>{const e=pendingProceedings(b,defs);return {...e,found:e.found.map(r=>({...r,blockIndex}))};});
   const raw=extracted.flatMap(e=>e.found),issues=[...extracted,...pending].flatMap(e=>e.warnings);
   return defs.map((p,i)=>{
-    const records=[],seen=new Set(),warnings=issues.filter(w=>w.owner===null||w.owner===i).map(w=>w.reason);
+    const records=[],seen=new Set(),warnings=issues.filter(w=>(w.owner===null||w.owner===i)&&(w.source!=='finality'||laws[i].state==='yes'||w.probationRelevant)).map(w=>w.reason);
     for(const r of raw.filter(r=>r.owner===i)){
       if(defs.length>1&&!p.name?.trim()){warnings.push('피고인 이름 불명으로 판결확정 전력 기재를 보류합니다.');continue;}
       for(const type of [...(r.active?['probation']:[]),...(laws[i].state==='yes'?['concurrent']:[])]){
