@@ -1,4 +1,5 @@
 import {recordContext,ownersIn,location,datePattern,validDate,recidivismGlyphs} from './recidivism.js';
+import {pendingProceedings,pendingHistoryBlocks} from './pending-records.js';
 import {formatMemoDate} from './date-display.js';
 import {individualLawAssessments} from './individual-laws.js';
 const compact=s=>String(s).normalize('NFC').replace(/\s/g,'');
@@ -57,7 +58,8 @@ export function assessJudgmentRecords(document,defs){
   const {header,blocks}=recordContext(document,defs,null);
   const laws=individualLawAssessments(header,defs,assessArticle39);
   const extracted=blocks.map((b,blockIndex)=>{const e=judgmentFinalities(b,defs);return {...e,found:e.found.map(r=>({...r,blockIndex}))};});
-  const raw=extracted.flatMap(e=>e.found),issues=extracted.flatMap(e=>e.warnings);
+  const pending=pendingHistoryBlocks(document,defs).map((b,blockIndex)=>{const e=pendingProceedings(b,defs);return {...e,found:e.found.map(r=>({...r,blockIndex}))};});
+  const raw=extracted.flatMap(e=>e.found),issues=[...extracted,...pending].flatMap(e=>e.warnings);
   return defs.map((p,i)=>{
     const records=[],seen=new Set(),warnings=issues.filter(w=>w.owner===null||w.owner===i).map(w=>w.reason);
     for(const r of raw.filter(r=>r.owner===i)){
@@ -66,6 +68,11 @@ export function assessJudgmentRecords(document,defs){
         const key=[type,r.date,r.judgmentKey].join('|');if(seen.has(key))continue;seen.add(key);
         records.push({...r,type,defendantId:p.id,defendantName:p.name});
       }
+    }
+    for(const r of pending.flatMap(e=>e.found).filter(r=>r.owner===i)){
+      if(defs.length>1&&!p.name?.trim()){warnings.push('피고인 이름 불명으로 후단경합가능성 기재를 보류합니다.');continue;}
+      const key='pendingConcurrent|'+r.judgmentKey;if(seen.has(key))continue;seen.add(key);
+      records.push({...r,defendantId:p.id,defendantName:p.name});
     }
     if(laws[i].state==='yes'&&!records.some(r=>r.type==='concurrent'))warnings.push('형법 제39조 제1항은 확인되었으나 해당 피고인의 판결확정일을 확인하지 못했습니다.');
     if(laws[i].state==='unknown')warnings.push(laws[i].reason+' 후단경합 기재를 보류합니다.');
@@ -81,6 +88,6 @@ export function criminalRecordText(draft){
   const evidenceKey=r=>{const e=r.evidence;return (e?.pages?.[0]||0)*100000+(e?.startLine||0)*100;};
   return [...old,...added].sort((a,b)=>evidenceKey(a.r)-evidenceKey(b.r)||(a.r.index??a.r.sourceOrder??0)-(b.r.index??b.r.sourceOrder??0)).map(({entry,r,type},i)=>{
     const prefix=`${i+1}.${draft.defendants.length>1?'피고인 '+entry.defendantName+' ':''}`;
-    return prefix+(type==='recidivism'?`누범: ${formatMemoDate(r.date)} ${r.label}`:type==='probation'?`집유중: ${formatMemoDate(r.date)} 확정`:`후단경합: ${formatMemoDate(r.date)}확정`);
+    return prefix+(type==='pendingConcurrent'?'후단경합가능성':type==='recidivism'?`누범: ${formatMemoDate(r.date)} ${r.label}`:type==='probation'?`집유중: ${formatMemoDate(r.date)} 확정`:`후단경합: ${formatMemoDate(r.date)}확정`);
   }).join('\n');
 }

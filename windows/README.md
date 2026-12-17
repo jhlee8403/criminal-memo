@@ -1,6 +1,8 @@
 # Criminal Memo — 회사 폴더 대체 저장·고정사건 변호인 시험판
 
-최신 수정: [구속여부 특수 문구·여러 줄 배치 검증](docs/DETENTION_LAYOUT_VALIDATION.md).
+최신 수정: [후단경합가능성 전과 표시 검증](docs/PENDING_CONCURRENT_VALIDATION.md).
+
+이전 수정: [구속여부 특수 문구·여러 줄 배치 검증](docs/DETENTION_LAYOUT_VALIDATION.md).
 
 이전 수정: [구속여부 수형·별건구속 표시 PDF 검증](docs/DETENTION_SPECIAL_VALIDATION.md).
 

@@ -1,0 +1,235 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "windowsEdge104Verified": false,
+  "htmlSHA256": "e7eb0c54b691770f369f93cb6f3243c57e4b849cbee51846ab5b250f7f9000ae",
+  "cases": [
+    {
+      "id": "appeal",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "X",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.후단경합가능성",
+      "beforeText": ""
+    },
+    {
+      "id": "supreme",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "X",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.후단경합가능성",
+      "beforeText": ""
+    },
+    {
+      "id": "no-date",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "X",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.후단경합가능성",
+      "beforeText": ""
+    },
+    {
+      "id": "cross-page",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "X",
+      "evidencePages": [
+        [
+          1,
+          2
+        ]
+      ],
+      "pages": 2,
+      "text": "1.후단경합가능성",
+      "beforeText": ""
+    },
+    {
+      "id": "first-only",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "XX",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.피고인 김가상 후단경합가능성",
+      "beforeText": ""
+    },
+    {
+      "id": "second-only",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "XX",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.피고인 이가상 후단경합가능성",
+      "beforeText": ""
+    },
+    {
+      "id": "three",
+      "recordTypes": [
+        "pendingConcurrent",
+        "pendingConcurrent"
+      ],
+      "pendingCount": 2,
+      "unchangedGlyphs": "XXX",
+      "evidencePages": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.피고인 김가상 후단경합가능성\n2.피고인 박가상 후단경합가능성",
+      "beforeText": ""
+    },
+    {
+      "id": "duplicate",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "X",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.후단경합가능성",
+      "beforeText": ""
+    },
+    {
+      "id": "withdrawn",
+      "recordTypes": [],
+      "pendingCount": 0,
+      "unchangedGlyphs": "X",
+      "evidencePages": [],
+      "pages": 2,
+      "text": "",
+      "beforeText": ""
+    },
+    {
+      "id": "finalized",
+      "recordTypes": [],
+      "pendingCount": 0,
+      "unchangedGlyphs": "X",
+      "evidencePages": [],
+      "pages": 2,
+      "text": "",
+      "beforeText": ""
+    },
+    {
+      "id": "dismissed",
+      "recordTypes": [],
+      "pendingCount": 0,
+      "unchangedGlyphs": "X",
+      "evidencePages": [],
+      "pages": 2,
+      "text": "",
+      "beforeText": ""
+    },
+    {
+      "id": "body-only",
+      "recordTypes": [],
+      "pendingCount": 0,
+      "unchangedGlyphs": "X",
+      "evidencePages": [],
+      "pages": 2,
+      "text": "",
+      "beforeText": ""
+    },
+    {
+      "id": "combined",
+      "recordTypes": [
+        "probation",
+        "concurrent",
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "O",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.누범: 2024.8.15. 집행종료\n2.집유중: 2025.10.31. 확정\n3.후단경합: 2025.10.31.확정\n4.후단경합가능성",
+      "beforeText": "1.누범: 2024.8.15. 집행종료\n2.집유중: 2025.10.31. 확정\n3.후단경합: 2025.10.31.확정"
+    },
+    {
+      "id": "special-layout",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "XXX",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "text": "1.피고인 이가상 후단경합가능성",
+      "beforeText": ""
+    }
+  ],
+  "realSamples": [
+    {
+      "id": "actual-sample",
+      "recordTypes": [
+        "pendingConcurrent"
+      ],
+      "pendingCount": 1,
+      "unchangedGlyphs": "X",
+      "evidencePages": [
+        [
+          1
+        ]
+      ],
+      "pages": 2,
+      "exactExpectedText": true
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "passed": true
+}

@@ -137,3 +137,6 @@ export function recordContext(document,defs,assessLaw=assessArticle35){
   return {header,laws:assessLaw?legalAssessments(header,defs,assessLaw):undefined,blocks:start<0?[]:historyBlocks(rows.slice(start+1),defs)};
 }
 export {ownersIn,location,datePattern,validDate};
+
+// Read-only boundary helpers for independent history consumers.
+export {rowsOf,bodyHeading,historyHeading,anyHeading};
