@@ -1,3 +1,4 @@
+import {historySubjectScopes} from './history-subjects.js';
 import {ownersIn,location,rowsOf,bodyHeading,historyHeading,anyHeading} from './recidivism.js';
 const compact=s=>String(s).normalize('NFC').replace(/\s/g,'');
 // A present, affirmative proceeding is required; stage keywords alone are not evidence.
@@ -21,6 +22,10 @@ export function pendingHistoryBlocks(document,defs){
   finish();return blocks;
 }
 export function pendingProceedings(block,defs){
+  const results=historySubjectScopes(block,defs).map(b=>scopedPendingProceedings(b,defs));
+  return {found:results.flatMap(r=>r.found),warnings:results.flatMap(r=>r.warnings)};
+}
+function scopedPendingProceedings(block,defs){
   let text='',map=[];
   for(const row of block.rows)for(const ch of row.text)if(!/\s/.test(ch)){text+=ch;map.push(row);}
   const found=[],warnings=[],latest=new Map();
@@ -40,14 +45,14 @@ export function pendingProceedings(block,defs){
       if(resolvedNext||uncertain.test(local)||uncertain.test(after)||/^(?:고|는|면|던|였다|었다|다가|라는|라고)/.test(after))continue;
       const refs=ownersIn(before,defs);
       const bad=/피고인들/.test(before)||[...before.matchAll(/피고인([가-힣]{2,5})(?:은|는)/g)].some(x=>!defs.some(p=>compact(p.name)===x[1]))||[...before.matchAll(/피고인(?:제)?(\d+)/g)].some(x=>+x[1]<1||+x[1]>defs.length);
-      const owner=bad?null:refs.length===1?refs[0]:refs.length>1?null:block.owner;
+      const owner=block.subjectScoped?block.owner:bad?null:refs.length===1?refs[0]:refs.length>1?null:block.owner;
       const rows=map.slice(start+m.index,start+m.index+m[0].length).filter((r,i,a)=>i===0||a[i-1]!==r);
       if(owner===null){warnings.push({owner,reason:'후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다.',evidence:location(rows)});continue;}
       // One pending flag per judgment, even when the stage assertion is repeated.
       const verdict=sentence.match(/^(.*?선고받(?:고|아|았으며|았고))/);
       const prefixKey=(verdict?verdict[1]:sentence.slice(0,matches[0].index)).replace(/^피고인(?:제?\d+|[가-힣]+?)(?:은|는)/,'').replace(/^(?:현재|아직|그후|또한|그리고|한편)+/,'');
       const judgmentKey=verdict?prefixKey:latest.get(owner)??prefixKey;latest.set(owner,judgmentKey);
-      found.push({owner,type:'pendingConcurrent',judgmentKey,index:start+m.index,evidence:location(rows)});
+      found.push({owner,type:'pendingConcurrent',judgmentKey,index:(block.sourceOffset||0)+start+m.index,evidence:location(rows)});
     }
   }
   return {found,warnings};

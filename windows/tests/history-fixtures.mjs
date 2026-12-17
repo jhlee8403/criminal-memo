@@ -1,0 +1,4 @@
+export const names=['김가상','이가상','박가상','최가상'];
+export const reportedHistory=`피고인 김가상은 2016. 10. 6. 가상지방법원 가상지원에서 도로교통법위반(음주운전)죄 등으로 벌금 200만 원의 약식명령을 발령받아 그 약식명령이 2016. 10. 19. 확정되었고, 2021. 3. 30. 같은 법원에서 도로교통법위반(음주운전)죄로 징역 1년 6월, 집행유예 3년을 선고받고 그 판결이 2021. 4. 7. 확정되었다.
+피고인 김가상은 2026. 5. 27. 가상지방법원 가상지원에 특수상해죄로 불구속 기소되어 1심 재판 중이고, 피고인 이가상은 2026. 4. 13. 가상지방법원 가상지원에서 중상해죄로 징역 1년 6월, 집행유예 3년을 선고받고 항소하여 가상지방법원에서 항소심 계속 중이다.`;
+export function historyDocument(history,n=2,laws=Array(n).fill('형법 제329조')){const text='가상지방검찰청\n2026.12.8.\n검사 최대역\nⅠ. 피고인 관련사항\n'+names.slice(0,n).map((name,i)=>`피고인 ${name} (840318-1******)\n죄명 절도\n적용법조 ${laws[i]}\n구속여부 불구속\n변호인 없음`).join('\n')+'\nⅡ. 공소사실\n[범죄전력]\n'+history+'\n[범죄사실]\n피고인 김가상은 항소심 계속 중이다.';const pages=text.split('\f').map(text=>({text}));return{text:pages.map(p=>p.text).join('\n'),pages,usedOCR:false};}

@@ -1,0 +1,286 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "windowsEdge104Verified": false,
+  "htmlSHA256": "8a78f7c2fa4e631c92e6aea96b17bd5d649883182f973b67e4e4a206892c8291",
+  "cases": [
+    {
+      "id": "reported",
+      "text": "1.피고인 이가상 후단경합가능성",
+      "beforeText": "",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [],
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        [
+          "판결 확정 표현과 직접 연결된 유효한 확정일을 확인하지 못했습니다."
+        ],
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "판결 확정 표현과 직접 연결된 유효한 확정일을 확인하지 못했습니다.",
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ]
+    },
+    {
+      "id": "reverse",
+      "text": "1.피고인 김가상 후단경합가능성",
+      "beforeText": "1.피고인 김가상 후단경합가능성",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [
+          "pendingConcurrent"
+        ],
+        []
+      ],
+      "warnings": [
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "three",
+      "text": "1.피고인 이가상 후단경합가능성\n2.피고인 박가상 후단경합가능성",
+      "beforeText": "",
+      "glyphs": "XXX",
+      "beforeGlyphs": "XXX",
+      "same": false,
+      "records": [
+        [],
+        [
+          "pendingConcurrent"
+        ],
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        [],
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ]
+    },
+    {
+      "id": "reference",
+      "text": "1.피고인 김가상 후단경합가능성",
+      "beforeText": "",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [
+          "pendingConcurrent"
+        ],
+        []
+      ],
+      "warnings": [
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ]
+    },
+    {
+      "id": "cross-page",
+      "text": "1.피고인 이가상 후단경합가능성",
+      "beforeText": "",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [],
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ]
+    },
+    {
+      "id": "four-types",
+      "text": "1.피고인 김가상 누범: 2025.9.24. 집행종료\n2.피고인 이가상 집유중: 2025.10.31. 확정\n3.피고인 박가상 후단경합: 2025.10.31.확정\n4.피고인 최가상 후단경합가능성",
+      "beforeText": "1.피고인 김가상 누범: 2025.9.24. 집행종료",
+      "glyphs": "O△XX",
+      "beforeGlyphs": "OXXX",
+      "same": false,
+      "records": [
+        [],
+        [
+          "probation"
+        ],
+        [
+          "concurrent"
+        ],
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "판결확정 전력의 피고인 귀속을 확인하지 못했습니다.",
+          "집행유예 기간 중 문구는 있으나 해당 판결의 확정일을 확인하지 못했습니다.",
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "판결확정 전력의 피고인 귀속을 확인하지 못했습니다.",
+          "집행유예 기간 중 문구는 있으나 해당 판결의 확정일을 확인하지 못했습니다.",
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "판결확정 전력의 피고인 귀속을 확인하지 못했습니다.",
+          "집행유예 기간 중 문구는 있으나 해당 판결의 확정일을 확인하지 못했습니다.",
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다.",
+          "형법 제39조 제1항은 확인되었으나 해당 피고인의 판결확정일을 확인하지 못했습니다."
+        ],
+        [
+          "판결확정 전력의 피고인 귀속을 확인하지 못했습니다.",
+          "집행유예 기간 중 문구는 있으나 해당 판결의 확정일을 확인하지 못했습니다.",
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ]
+    },
+    {
+      "id": "single",
+      "text": "1.후단경합가능성",
+      "beforeText": "1.후단경합가능성",
+      "glyphs": "X",
+      "beforeGlyphs": "X",
+      "same": true,
+      "records": [
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        []
+      ],
+      "beforeWarnings": [
+        []
+      ]
+    },
+    {
+      "id": "none",
+      "text": "",
+      "beforeText": "",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": true,
+      "records": [
+        [],
+        []
+      ],
+      "warnings": [
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "numbered",
+      "text": "1.피고인 이가상 후단경합가능성",
+      "beforeText": "",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [],
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ]
+    },
+    {
+      "id": "unknown-object",
+      "text": "",
+      "beforeText": "1.피고인 이가상 후단경합가능성",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [],
+        []
+      ],
+      "warnings": [
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ],
+        [
+          "후단경합가능성 범죄전력의 피고인 귀속을 확인하지 못했습니다."
+        ]
+      ],
+      "beforeWarnings": [
+        [],
+        []
+      ]
+    }
+  ],
+  "realSamples": [],
+  "externalRequests": [],
+  "errors": [],
+  "passed": true
+}

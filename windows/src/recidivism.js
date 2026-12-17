@@ -1,3 +1,4 @@
+import {historySubjectScopes} from './history-subjects.js';
 import {formatMemoDate} from './date-display.js';
 // Separate, conservative evidence extraction. No changes to the indictment parsers.
 const compact=s=>String(s).normalize('NFC').replace(/\s/g,'');
@@ -84,6 +85,10 @@ const endPatterns=[
   {type:'paroleExpiry',label:'가석방 경과',re:/가석방기간(?:을|이)?(?:경과하였다|경과했다|경과하였고|경과하였으며|지났다|만료되었다|만료됐다|끝났다)/g},
 ];
 function candidates(block,defs){
+  const results=historySubjectScopes(block,defs).map(b=>scopedCandidates(b,defs));
+  return {found:results.flatMap(r=>r.found),warnings:results.flatMap(r=>r.warnings)};
+}
+function scopedCandidates(block,defs){
   // Dates and finite completion predicates must be in the same grammatical clause.
   // Keep an index map for page/line provenance after whitespace normalization.
   let s='',map=[];
@@ -95,7 +100,7 @@ function candidates(block,defs){
     let sentenceStart=0;for(const m of s.slice(0,event.index).matchAll(/다[.。]/g))sentenceStart=m.index+2;
     const prefix=s.slice(sentenceStart,event.index),refs=ownersIn(prefix,defs);
     const badSubject=/피고인들/.test(prefix)||[...prefix.matchAll(/피고인([가-힣]{2,5})(?:은|는)/g)].some(m=>!defs.some(p=>compact(p.name)===m[1]))||[...prefix.matchAll(/피고인(?:제)?(\d+)/g)].some(m=>Number(m[1])<1||Number(m[1])>defs.length);
-    const owner=badSubject?null:refs.length===1?refs[0]:refs.length>1?null:block.owner;
+    const owner=block.subjectScoped?block.owner:badSubject?null:refs.length===1?refs[0]:refs.length>1?null:block.owner;
     const tail=s.slice(event.end,event.end+25).split(/[.。]/)[0];
     const negated=/^(?:고|는|면|며|던)/.test(tail)||/않|아니|없|예정|추정|불명|못|주장|전언|소문|추측|불확실|미확인|확인필요|가정|여부/.test(tail);
     const preceding=dates.filter(d=>d.index>=sentenceStart&&d.index+d[0].length<=event.index),date=preceding.at(-1);

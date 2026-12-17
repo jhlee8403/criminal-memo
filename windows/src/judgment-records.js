@@ -1,3 +1,4 @@
+import {historySubjectScopes} from './history-subjects.js';
 import {recordContext,ownersIn,location,datePattern,validDate,recidivismGlyphs} from './recidivism.js';
 import {pendingProceedings,pendingHistoryBlocks} from './pending-records.js';
 import {formatMemoDate} from './date-display.js';
@@ -16,12 +17,17 @@ const probation=/(?:현재)?집행유예(?:기간)?중(?:이다|에있다|에있
 const doubtful=/(?:않|아니|없|예정|추정|불명|못|주장|전언|소문|추측|불확실|미확인|가정|여부)/;
 function normalized(block){let text='',map=[];for(const row of block.rows)for(const ch of row.text)if(!/\s/.test(ch)){text+=ch;map.push(row);}return {text,map};}
 function subject(prefix,block,defs){
+  if(block.subjectScoped)return block.owner;
   const refs=ownersIn(prefix,defs);
   const bad=/피고인들/.test(prefix)||[...prefix.matchAll(/피고인([가-힣]{2,5})(?:은|는)/g)].some(m=>!defs.some(p=>compact(p.name)===m[1]))||[...prefix.matchAll(/피고인(?:제)?(\d+)/g)].some(m=>Number(m[1])<1||Number(m[1])>defs.length);
   return bad?null:refs.length===1?refs[0]:refs.length>1?null:block.owner;
 }
 // Only dates directly connected to an affirmative, completed judgment-finality predicate.
 export function judgmentFinalities(block,defs){
+  const results=historySubjectScopes(block,defs).map(b=>scopedJudgmentFinalities(b,defs));
+  return {found:results.flatMap(r=>r.found),warnings:results.flatMap(r=>r.warnings)};
+}
+function scopedJudgmentFinalities(block,defs){
   const {text:s,map}=normalized(block),dates=[...s.matchAll(datePattern())],found=[],warnings=[];
   for(const m of s.matchAll(finality)){
     let start=0;for(const b of s.slice(0,m.index).matchAll(/다[.。]/g))start=b.index+2;
@@ -48,7 +54,7 @@ export function judgmentFinalities(block,defs){
     const active=subject(prefix+after,block,defs)===owner&&[...after.matchAll(probation)].some(p=>!/선고|확정|가석방|종료|(?:19|20)\d{2}[.년/-]/.test(after.slice(0,p.index))&&!doubtful.test(after.slice(p.index+p[0].length,p.index+p[0].length+20).split(/[.。]/)[0])&&!/^(?:고|는|면|던)/.test(after.slice(p.index+p[0].length)));
     const evidenceRows=map.slice(date.index,end).filter((r,i,a)=>i===0||a[i-1]!==r);
     const activeRows=map.slice(date.index,scopeEnd).filter((r,i,a)=>i===0||a[i-1]!==r);
-    found.push({owner,date:[date[1],date[2].padStart(2,'0'),date[3].padStart(2,'0')].join('-'),judgmentKey:identity,active,index:date.index,evidence:location(evidenceRows),probationEvidence:active?location(activeRows):undefined});
+    found.push({owner,date:[date[1],date[2].padStart(2,'0'),date[3].padStart(2,'0')].join('-'),judgmentKey:identity,active,index:(block.sourceOffset||0)+date.index,evidence:location(evidenceRows),probationEvidence:active?location(activeRows):undefined});
   }
   // A stated active probation without a connected finality date is a warning, not a guessed date.
   if([...s.matchAll(probation)].length&&!found.some(f=>f.active))warnings.push({owner:subject(s,block,defs),reason:'집행유예 기간 중 문구는 있으나 해당 판결의 확정일을 확인하지 못했습니다.',evidence:location(block.rows)});
