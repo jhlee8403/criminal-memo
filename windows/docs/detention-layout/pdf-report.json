@@ -1,0 +1,304 @@
+{
+  "checksPassed": 189,
+  "pdfsVerified": 30,
+  "comparisons": {
+    "ordinary-O": {
+      "beforeFontSizes": [
+        14.0
+      ],
+      "afterFontSizes": [
+        14.0
+      ],
+      "beforeRows": 1,
+      "afterRows": 1,
+      "afterTokens": [
+        [
+          "O"
+        ]
+      ],
+      "ratio": 1.0
+    },
+    "ordinary-X": {
+      "beforeFontSizes": [
+        14.0
+      ],
+      "afterFontSizes": [
+        14.0
+      ],
+      "beforeRows": 1,
+      "afterRows": 1,
+      "afterTokens": [
+        [
+          "X"
+        ]
+      ],
+      "ratio": 1.0
+    },
+    "ordinary-two": {
+      "beforeFontSizes": [
+        14.0
+      ],
+      "afterFontSizes": [
+        14.0
+      ],
+      "beforeRows": 1,
+      "afterRows": 1,
+      "afterTokens": [
+        [
+          "O",
+          "X"
+        ]
+      ],
+      "ratio": 1.0
+    },
+    "ordinary-three": {
+      "beforeFontSizes": [
+        13.5
+      ],
+      "afterFontSizes": [
+        13.5
+      ],
+      "beforeRows": 1,
+      "afterRows": 1,
+      "afterTokens": [
+        [
+          "O",
+          "X",
+          "O"
+        ]
+      ],
+      "ratio": 1.0
+    },
+    "ordinary-four": {
+      "beforeFontSizes": [
+        10.0
+      ],
+      "afterFontSizes": [
+        10.0
+      ],
+      "beforeRows": 1,
+      "afterRows": 1,
+      "afterTokens": [
+        [
+          "O",
+          "X",
+          "X",
+          "O"
+        ]
+      ],
+      "ratio": 1.0
+    },
+    "single-serving": {
+      "beforeFontSizes": [
+        7.0293
+      ],
+      "afterFontSizes": [
+        7.0293
+      ],
+      "beforeRows": 1,
+      "afterRows": 1,
+      "afterTokens": [
+        [
+          "X(수형)"
+        ]
+      ],
+      "ratio": 1.0
+    },
+    "single-other": {
+      "beforeFontSizes": [
+        4.4643
+      ],
+      "afterFontSizes": [
+        7.0293
+      ],
+      "beforeRows": 1,
+      "afterRows": 1,
+      "afterTokens": [
+        [
+          "X(별건)"
+        ]
+      ],
+      "ratio": 1.5746
+    },
+    "two-serving": {
+      "beforeFontSizes": [
+        3.2652
+      ],
+      "afterFontSizes": [
+        7.0293
+      ],
+      "beforeRows": 1,
+      "afterRows": 2,
+      "afterTokens": [
+        [
+          "X(수형)"
+        ],
+        [
+          "X(수형)"
+        ]
+      ],
+      "ratio": 2.1528
+    },
+    "special-pair": {
+      "beforeFontSizes": [
+        2.5773
+      ],
+      "afterFontSizes": [
+        7.0293
+      ],
+      "beforeRows": 1,
+      "afterRows": 2,
+      "afterTokens": [
+        [
+          "X(수형)"
+        ],
+        [
+          "X(별건)"
+        ]
+      ],
+      "ratio": 2.7274
+    },
+    "legacy-four": {
+      "beforeFontSizes": [
+        2.0216
+      ],
+      "afterFontSizes": [
+        4.8228
+      ],
+      "beforeRows": 1,
+      "afterRows": 3,
+      "afterTokens": [
+        [
+          "O",
+          "X"
+        ],
+        [
+          "X(수형)"
+        ],
+        [
+          "X(별건)"
+        ]
+      ],
+      "ratio": 2.3856
+    },
+    "example-four": {
+      "beforeFontSizes": [
+        2.0216
+      ],
+      "afterFontSizes": [
+        5.045
+      ],
+      "beforeRows": 1,
+      "afterRows": 2,
+      "afterTokens": [
+        [
+          "O",
+          "X(수형)"
+        ],
+        [
+          "X",
+          "X(별건)"
+        ]
+      ],
+      "ratio": 2.4955
+    },
+    "example-five": {
+      "beforeFontSizes": [
+        1.5183
+      ],
+      "afterFontSizes": [
+        4.8228
+      ],
+      "beforeRows": 1,
+      "afterRows": 3,
+      "afterTokens": [
+        [
+          "O",
+          "X(수형)"
+        ],
+        [
+          "X",
+          "X(별건)"
+        ],
+        [
+          "X(수형)"
+        ]
+      ],
+      "ratio": 3.1764
+    },
+    "three-special": {
+      "beforeFontSizes": [
+        1.8116
+      ],
+      "afterFontSizes": [
+        4.8228
+      ],
+      "beforeRows": 1,
+      "afterRows": 3,
+      "afterTokens": [
+        [
+          "X(수형)"
+        ],
+        [
+          "X(별건)"
+        ],
+        [
+          "X(수형)"
+        ]
+      ],
+      "ratio": 2.6622
+    },
+    "single-with-ordinary": {
+      "beforeFontSizes": [
+        4.0175
+      ],
+      "afterFontSizes": [
+        4.0175
+      ],
+      "beforeRows": 1,
+      "afterRows": 1,
+      "afterTokens": [
+        [
+          "O",
+          "X(수형)",
+          "X"
+        ]
+      ],
+      "ratio": 1.0
+    },
+    "six-special": {
+      "beforeFontSizes": [
+        0.8282
+      ],
+      "afterFontSizes": [
+        2.3546
+      ],
+      "beforeRows": 1,
+      "afterRows": 6,
+      "afterTokens": [
+        [
+          "X(수형)"
+        ],
+        [
+          "X(별건)"
+        ],
+        [
+          "X(수형)"
+        ],
+        [
+          "X(별건)"
+        ],
+        [
+          "X(수형)"
+        ],
+        [
+          "X(별건)"
+        ]
+      ],
+      "ratio": 2.843
+    }
+  },
+  "htmlSHA256": "01e69cd3fe1b23e6b9afef488cefc5e19635d0dff01c544b11a7d3490d868d10",
+  "windowsEdge104Verified": false,
+  "templateSHA256": "79e17a5375a286f23b383ae95752b0b8247c98b5b7d5d05396f1ba78b22d92df"
+}

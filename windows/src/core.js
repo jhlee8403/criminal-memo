@@ -22,7 +22,7 @@ export function detentionGlyphs(people, { partial = false } = {}) {
   if (!partial && people.some((p) => !["detained", "released"].includes(p.detention)))
     throw Error("피고인별 구속 여부를 확인하세요.");
   return people.map((p) => ({
-    text: p.detention === "detained" ? "O" : p.detention === "released" ? ({servingSentence:"X(수형)",otherCase:"X(별건구속)"}[p.detentionDetail]||"X") : " ",
+    text: p.detention === "detained" ? "O" : p.detention === "released" ? ({servingSentence:"X(수형)",otherCase:"X(별건)"}[p.detentionDetail]||"X") : " ",
     color: p.detention === "detained" ? "red" : "black",
   }));
 }
