@@ -1,0 +1,131 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "windowsEdge104Verified": false,
+  "htmlSHA256": "85b1971246238e71b748e84b2dffd9cedd404a29bf4fa4e6b86f89844f7cffcb",
+  "cases": [
+    {
+      "id": "old-law-two",
+      "text": "1.피고인 김가상 후단경합: 2025.10.13.확정\n2.피고인 이가상 후단경합: 2025.10.17.확정",
+      "beforeText": "",
+      "glyphs": "XX",
+      "beforeGlyphs": "XX",
+      "same": false,
+      "records": [
+        [
+          "concurrent"
+        ],
+        [
+          "concurrent"
+        ]
+      ],
+      "warnings": [
+        [],
+        []
+      ],
+      "beforeWarnings": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "bare35",
+      "text": "1.누범: 2025.10.13. 집행종료",
+      "beforeText": "",
+      "glyphs": "O",
+      "beforeGlyphs": " ",
+      "same": false,
+      "records": [
+        []
+      ],
+      "warnings": [
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "해당 피고인의 적용법조를 명확하게 판독하지 못했습니다. 후단경합 기재를 보류합니다."
+        ]
+      ]
+    },
+    {
+      "id": "bare39",
+      "text": "1.후단경합: 2025.10.13.확정",
+      "beforeText": "",
+      "glyphs": "X",
+      "beforeGlyphs": " ",
+      "same": false,
+      "records": [
+        [
+          "concurrent"
+        ]
+      ],
+      "warnings": [
+        []
+      ],
+      "beforeWarnings": [
+        [
+          "해당 피고인의 적용법조를 명확하게 판독하지 못했습니다. 후단경합 기재를 보류합니다."
+        ]
+      ]
+    },
+    {
+      "id": "similar",
+      "text": "1.집유중: 2025.10.31. 확정",
+      "beforeText": "1.집유중: 2025.10.31. 확정",
+      "glyphs": "△",
+      "beforeGlyphs": "△",
+      "same": true,
+      "records": [
+        [
+          "probation"
+        ]
+      ],
+      "warnings": [
+        []
+      ],
+      "beforeWarnings": [
+        []
+      ]
+    },
+    {
+      "id": "body-only",
+      "text": "",
+      "beforeText": "",
+      "glyphs": "X",
+      "beforeGlyphs": "X",
+      "same": true,
+      "records": [
+        []
+      ],
+      "warnings": [
+        []
+      ],
+      "beforeWarnings": [
+        []
+      ]
+    },
+    {
+      "id": "pending",
+      "text": "1.후단경합가능성",
+      "beforeText": "1.후단경합가능성",
+      "glyphs": "X",
+      "beforeGlyphs": "X",
+      "same": true,
+      "records": [
+        [
+          "pendingConcurrent"
+        ]
+      ],
+      "warnings": [
+        []
+      ],
+      "beforeWarnings": [
+        []
+      ]
+    }
+  ],
+  "realSamples": [],
+  "externalRequests": [],
+  "errors": [],
+  "passed": true
+}

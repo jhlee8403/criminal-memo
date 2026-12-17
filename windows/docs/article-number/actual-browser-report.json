@@ -1,0 +1,145 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "windowsEdge104Verified": false,
+  "htmlSHA256": "85b1971246238e71b748e84b2dffd9cedd404a29bf4fa4e6b86f89844f7cffcb",
+  "cases": [
+    {
+      "id": "before-text",
+      "phase": "before",
+      "forceOCR": false,
+      "usedOCR": false,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "no",
+        "no"
+      ],
+      "scopeOwners": [
+        [
+          0,
+          1
+        ]
+      ],
+      "pendingOwners": [],
+      "outputCorrect": false,
+      "outputEmpty": true,
+      "dateWarningCount": 0,
+      "attributionWarningCount": 0,
+      "glyphs": "XX",
+      "recordDates": [
+        [],
+        []
+      ],
+      "recordOwnerIndexes": []
+    },
+    {
+      "id": "before-ocr",
+      "phase": "before",
+      "forceOCR": true,
+      "usedOCR": true,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "no",
+        "no"
+      ],
+      "scopeOwners": [
+        [
+          0,
+          1
+        ]
+      ],
+      "pendingOwners": [],
+      "outputCorrect": false,
+      "outputEmpty": true,
+      "dateWarningCount": 0,
+      "attributionWarningCount": 0,
+      "glyphs": "XX",
+      "recordDates": [
+        [],
+        []
+      ],
+      "recordOwnerIndexes": []
+    },
+    {
+      "id": "after-text",
+      "phase": "after",
+      "forceOCR": false,
+      "usedOCR": false,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "yes",
+        "yes"
+      ],
+      "scopeOwners": [
+        [
+          0,
+          1
+        ]
+      ],
+      "pendingOwners": [],
+      "outputCorrect": true,
+      "outputEmpty": false,
+      "dateWarningCount": 0,
+      "attributionWarningCount": 0,
+      "glyphs": "XX",
+      "recordDates": [
+        [
+          "2025-10-13"
+        ],
+        [
+          "2025-10-17"
+        ]
+      ],
+      "recordOwnerIndexes": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "after-ocr",
+      "phase": "after",
+      "forceOCR": true,
+      "usedOCR": true,
+      "pages": 2,
+      "defendantCount": 2,
+      "defendantOrder": "D1,D2",
+      "lawStates": [
+        "yes",
+        "yes"
+      ],
+      "scopeOwners": [
+        [
+          0,
+          1
+        ]
+      ],
+      "pendingOwners": [],
+      "outputCorrect": true,
+      "outputEmpty": false,
+      "dateWarningCount": 0,
+      "attributionWarningCount": 0,
+      "glyphs": "XX",
+      "recordDates": [
+        [
+          "2025-10-13"
+        ],
+        [
+          "2025-10-17"
+        ]
+      ],
+      "recordOwnerIndexes": [
+        0,
+        1
+      ]
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "passed": true
+}

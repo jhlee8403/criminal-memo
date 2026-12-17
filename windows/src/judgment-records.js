@@ -5,12 +5,10 @@ import {formatMemoDate} from './date-display.js';
 import {individualLawAssessments} from './individual-laws.js';
 const compact=s=>String(s).normalize('NFC').replace(/\s/g,'');
 export function assessArticle39(value){
-  const s=compact(value);let law=null,any=false,yes=false;
-  for(const m of s.matchAll(/([가-힣]*(?:법률|법))|제(\d+)조(의\d+)?/g)){
-    if(m[1])law=m[1];else {if(law)any=true;if(law==='형법'&&m[2]==='39'&&!m[3]&&/^제1항(?!\d)/.test(s.slice(m.index+m[0].length)))yes=true;}
-  }
+  const s=compact(value),articles=[...s.matchAll(/제(\d+)조(의\d+)?/g)];
+  const yes=articles.some(m=>m[1]==='39'&&!m[2]&&/^제1항(?!\d)/.test(s.slice(m.index+m[0].length)));
   if(/[?□�]|판독|불명|미상|생략|적용(?:하지|되지)|제외|삭제|\.{2,}|…|등$/.test(s))return 'unknown';
-  return yes?'yes':any?'no':'unknown';
+  return yes?'yes':articles.length?'no':'unknown';
 }
 const finality=/확정(?:되었으며|되었으므로|되었는데|되었다|되었고|되었음|되어|된후|됨)/g;
 const probation=/(?:현재)?집행유예(?:기간)?중(?:이다|에있다|에있으며|에있고|이며|이고)/g;

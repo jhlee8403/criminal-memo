@@ -9,7 +9,7 @@ const final='피고인은 2025.2.3. 가상법원에서 가상죄로 징역 1년�
 function draft(laws,history){const defs=laws.map((_,i)=>({id:'fake-'+i,name:names[i]})),text=defs.map((p,i)=>`피고인 ${p.name}\n적용법조 ${laws[i]}\n구속여부 불구속`).join('\n')+'\nⅡ. 공소사실\n[범죄전력]\n'+history+'\n[범죄사실]\n2026.1.2. 판결이 확정되었다.';return{defendants:defs,recidivism:assessRecidivism({text},defs),judgmentRecords:assessJudgmentRecords({text},defs)};}
 const seq=d=>disqualificationGlyphs(d).map(g=>g.text).join('');
 for(const law of ['형법 제298조, 제39조 제1항','형법 제39조제1항','형법 제 39 조 제 1 항','형법 제39조\n제1항'])test('article39 '+law,()=>assert.equal(assessArticle39(law),'yes'));
-for(const law of ['형법 제139조 제1항','형법 제39조 제10항','형법 제39조의2 제1항','형사소송법 제39조 제1항','형법 제39조 제2항','형법 제298조'])test('not39 '+law,()=>assert.equal(assessArticle39(law),'no'));
+for(const law of ['형법 제139조 제1항','형법 제39조 제10항','형법 제39조의2 제1항','형법 제39조 제2항','형법 제298조'])test('not39 '+law,()=>assert.equal(assessArticle39(law),'no'));
 test('suspended sample date is finality, not sentencing',()=>{const d=draft(['형법 제298조'],suspended);assert.equal(criminalRecordText(d),'1.집유중: 2025.10.31. 확정');assert.equal(seq(d),'△');assert.equal(recidivismGlyphs(d)[0].text,'X');});
 test('concurrent sample date and no triangle',()=>{const d=draft(['형법 제298조, 제39조 제1항'],final);assert.equal(criminalRecordText(d),'1.후단경합: 2025.10.31.확정');assert.equal(seq(d),'X');});
 for(const phrase of ['집행유예 기간 중이다','집행유예기간 중이다','집행유예 기간중이다','집행유예 기간 중에 있다','현재 집행유예 중이다'])test('active '+phrase,()=>assert.equal(seq(draft(['형법 제298조'],suspended.replace('현재 집행유예 기간 중이다',phrase))),'△'));
@@ -36,3 +36,5 @@ test('plain current-probation continuation sentence retains its own finality',()
 test('active probation of another judgment cannot borrow an old finality date',()=>{const d=draft(['형법 제298조'],final.replace('확정되었다','확정됨')+' 피고인은 2026.1.1. 별건으로 집행유예를 선고받고 현재 집행유예 기간 중이다.');assert.equal(criminalRecordText(d),'');assert.ok(d.judgmentRecords[0].warnings.length);});
 test('unrelated absence after affirmative finality does not negate the judgment',()=>{const d=draft(['형법 제39조 제1항'],final+' 그 후 별다른 전력이 없다.');assert.equal(d.judgmentRecords[0].records[0].date,'2025-10-31');});
 test('unrelated absence after active probation does not negate current status',()=>assert.equal(seq(draft(['형법 제298조'],suspended+' 다른 전력이 없다.')),'△'));
+
+test('article39 law name irrelevant',()=>assert.equal(assessArticle39('형사소송법 제39조 제1항'),'yes'));

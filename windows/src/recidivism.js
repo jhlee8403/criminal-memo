@@ -27,12 +27,10 @@ const bodyHeading=text=>/^(?:[ⅠⅡⅢⅣⅤIVX0-9]+[.．]?)?공소사실/.test
 const historyHeading=text=>/^[\[［【]?범죄전력[\]］】]?$/.test(compact(text));
 const anyHeading=text=>/^[\[［【][^\]］】]+[\]］】]/.test(compact(text))||/^(?:[ⅠⅡⅢⅣⅤIVX0-9]+[.．]?)?첨부/.test(compact(text));
 export function assessArticle35(value){
-  const s=compact(value);let law=null,article=false,any=false;
-  for(const m of s.matchAll(/([가-힣]*(?:법률|법))|제(\d+)조(의\d+)?/g)){
-    if(m[1])law=m[1];else {if(law)any=true;if(law==='형법'&&m[2]==='35'&&!m[3])article=true;}
-  }
+  const s=compact(value),articles=[...s.matchAll(/제(\d+)조(의\d+)?/g)];
+  const article=articles.some(m=>m[1]==='35'&&!m[2]);
   if(/[?□�]|판독|불명|미상|생략|적용(?:하지|되지)|제외|삭제|\.{2,}|…|등$/.test(s))return 'unknown';
-  return article?'yes':any?'no':'unknown';
+  return article?'yes':articles.length?'no':'unknown';
 }
 function legalAssessments(header,defs,assessLaw=assessArticle35){
   const fields=[];let owner=null,current=null;

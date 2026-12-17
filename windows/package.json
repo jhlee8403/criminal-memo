@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/core.test.mjs tests/compatibility.test.mjs tests/first-hearing.test.mjs tests/batch.test.mjs tests/two-page.test.mjs tests/download-juvenile-jury.test.mjs tests/mark-layout.test.mjs tests/batch-save-filing-date.test.mjs tests/edge-save-fixed-counsel.test.mjs tests/complaint-marks.test.mjs tests/per-defendant.test.mjs tests/recidivism.test.mjs tests/date-display.test.mjs tests/charge-check-notes.test.mjs tests/judgment-records.test.mjs tests/individual-laws.test.mjs tests/detention-special.test.mjs tests/detention-layout.test.mjs tests/pending-records.test.mjs tests/history-attribution.test.mjs tests/history-real-warning.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/compatibility.test.mjs tests/first-hearing.test.mjs tests/batch.test.mjs tests/two-page.test.mjs tests/download-juvenile-jury.test.mjs tests/mark-layout.test.mjs tests/batch-save-filing-date.test.mjs tests/edge-save-fixed-counsel.test.mjs tests/complaint-marks.test.mjs tests/per-defendant.test.mjs tests/recidivism.test.mjs tests/date-display.test.mjs tests/charge-check-notes.test.mjs tests/judgment-records.test.mjs tests/individual-laws.test.mjs tests/detention-special.test.mjs tests/detention-layout.test.mjs tests/pending-records.test.mjs tests/history-attribution.test.mjs tests/history-real-warning.test.mjs tests/article-number.test.mjs",
     "test:browser": "node tests/batch-save-filing-date-browser.mjs",
     "test:built-compatibility": "node --test tests/built-compatibility.test.mjs",
     "test:mark-layout": "node tests/mark-layout-browser.mjs",

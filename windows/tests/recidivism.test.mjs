@@ -7,8 +7,8 @@ const sample1='피고인은 2025. 2. 3. 가상지방법원에서 가상죄로 �
 const sample2='피고인은 2024. 5. 26. 가상지방법원에서 가상죄로 징역 1년을 선고받고 그 형의 집행 중 2025. 5. 24. 가상교도소에서 가석방되어 2025. 9. 24. 가석방 기간을 경과하였다.';
 const law='형법 제261조, 제260조 제1항, 제35조';
 for(const value of ['형법 제35조','형법 제 35 조','형법 제35조 제1항','형법 제35조 제1항, 제2항',law,'형법 제261조,\n제35조'])test('article yes '+value,()=>assert.equal(assessArticle35(value),'yes'));
-for(const value of ['형법 제135조','형법 제350조','형법 제35조의2','형사소송법 제35조','형법 제260조, 도로교통법 제35조'])test('article no '+value,()=>assert.equal(assessArticle35(value),'no'));
-for(const value of ['', '제35조','형법 제35조 적용되지 않음','형법 제35조, ...'])test('article uncertain '+value,()=>assert.equal(assessArticle35(value),'unknown'));
+for(const value of ['형법 제135조','형법 제350조','형법 제35조의2','형법 제1350조'])test('article no '+value,()=>assert.equal(assessArticle35(value),'no'));
+for(const value of ['','형법 제35조 적용되지 않음','형법 제35조, ...'])test('article uncertain '+value,()=>assert.equal(assessArticle35(value),'unknown'));
 test('sample 1 excludes sentencing day',()=>{const d=assess(law,sample1);assert.equal(recidivismText(d),'1.누범: 2025.10.31. 집행종료');assert.equal(d.recidivism[0].records.length,1);});
 test('sample 2 excludes sentence and parole release dates',()=>{assert.equal(recidivismText(assess(law,sample2)),'1.누범: 2025.9.24. 가석방 경과');});
 for(const phrase of ['그 형의 집행을 종료하였다','형의 집행을 마쳤다','징역형의 집행을 종료하였다','그 형의\n집행을\n종료하였다','형의 집행을 모두 종료했다'])test('execution variant '+phrase,()=>assert.equal(assess(law,'피고인은 2025.10.31. '+phrase+'.').recidivism[0].status,'yes'));
@@ -44,3 +44,5 @@ test('unknown explicit defendant in a local law is not treated as its section ow
 test('unknown history headers do not inherit the previous defendant',()=>{const d=assess(law,'피고인 김가상\n2025.10.31. 그 형의 집행을 종료하였다.\n피고인 불명자\n피고인은 2024.8.15. 그 형의 집행을 종료하였다.',2);assert.equal(d.recidivism[0].records.length,1);assert.equal(d.recidivism[1].status,'unknown');});
 test('empty field label before explicitly scoped laws does not destroy confirmed negatives',()=>{const defs=people(2),text='피고인 김가상\n피고인 이가상\n적용법조\n김가상: 형법 제260조\n이가상: 형법 제35조\nⅡ. 공소사실\n[범죄전력]\n피고인 이가상은 2025.10.31. 그 형의 집행을 종료하였다.';assert.deepEqual(assessRecidivism({text},defs).map(e=>e.status),['no','yes']);});
 for(const ending of ['종료하였다고 주장하였다','종료하였다면 가정에 따른 것이다','종료하였다는 소문이 있다'])test('indirect or conditional completion is not confirmed '+ending,()=>{const d=assess(law,'피고인은 2025.10.31. 그 형의 집행을 '+ending+'.');assert.equal(d.recidivism[0].status,'unknown');assert.equal(recidivismText(d),'');});
+
+for(const value of ['제35조','형사소송법 제35조','형법 제260조, 도로교통법 제35조'])test('article number independent of law '+value,()=>assert.equal(assessArticle35(value),'yes'));
