@@ -1,0 +1,59 @@
+{
+  "browser": "103.0.5058.0",
+  "fileMode": true,
+  "htmlSHA256": "50b5b053804d9658fb8e07b00c8a272a169f35b0de146b25cb0fd28531c290ab",
+  "windowsEdge104Verified": false,
+  "cases": [
+    {
+      "id": "standard",
+      "caseNumber": "2026고단203948",
+      "beforeBox": [
+        74,
+        61,
+        97,
+        27
+      ],
+      "afterBox": [
+        74,
+        47.7,
+        97,
+        27
+      ]
+    },
+    {
+      "id": "fixed",
+      "caseNumber": "2025고정1382",
+      "beforeBox": [
+        74,
+        61,
+        97,
+        27
+      ],
+      "afterBox": [
+        74,
+        47.7,
+        97,
+        27
+      ]
+    },
+    {
+      "id": "long",
+      "caseNumber": "2027고단123456789",
+      "beforeBox": [
+        74,
+        61,
+        97,
+        27
+      ],
+      "afterBox": [
+        74,
+        47.7,
+        97,
+        27
+      ]
+    }
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "passed": true
+}

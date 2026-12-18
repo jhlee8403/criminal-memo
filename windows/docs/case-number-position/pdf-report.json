@@ -1,0 +1,170 @@
+{
+  "checksPassed": 55,
+  "pdfsVerified": 6,
+  "comparisons": [
+    {
+      "id": "standard",
+      "beforeBox": [
+        74,
+        61,
+        97,
+        27
+      ],
+      "afterBox": [
+        74,
+        47.7,
+        97,
+        27
+      ],
+      "fontSizes": [
+        11.0
+      ],
+      "beforeInk": {
+        "case": {
+          "inkTop": 62.916666666666664,
+          "marginTop": 19.044666666666664,
+          "inkBottom": 72.83333333333333
+        },
+        "charges": {
+          "inkTop": 79.91666666666667,
+          "marginTop": 6.317666666666668,
+          "inkBottom": 90.08333333333333
+        },
+        "defendants": {
+          "inkTop": 129.91666666666666,
+          "marginTop": 5.132666666666651,
+          "inkBottom": 140.08333333333334
+        }
+      },
+      "afterInk": {
+        "case": {
+          "inkTop": 49.583333333333336,
+          "marginTop": 5.711333333333336,
+          "inkBottom": 59.5
+        },
+        "charges": {
+          "inkTop": 79.91666666666667,
+          "marginTop": 6.317666666666668,
+          "inkBottom": 90.08333333333333
+        },
+        "defendants": {
+          "inkTop": 129.91666666666666,
+          "marginTop": 5.132666666666651,
+          "inkBottom": 140.08333333333334
+        }
+      },
+      "deltaY": -13.3
+    },
+    {
+      "id": "fixed",
+      "beforeBox": [
+        74,
+        61,
+        97,
+        27
+      ],
+      "afterBox": [
+        74,
+        47.7,
+        97,
+        27
+      ],
+      "fontSizes": [
+        11.0
+      ],
+      "beforeInk": {
+        "case": {
+          "inkTop": 62.916666666666664,
+          "marginTop": 19.044666666666664,
+          "inkBottom": 73.08333333333333
+        },
+        "charges": {
+          "inkTop": 79.91666666666667,
+          "marginTop": 6.317666666666668,
+          "inkBottom": 97.0
+        },
+        "defendants": {
+          "inkTop": 129.91666666666666,
+          "marginTop": 5.132666666666651,
+          "inkBottom": 150.0
+        }
+      },
+      "afterInk": {
+        "case": {
+          "inkTop": 49.583333333333336,
+          "marginTop": 5.711333333333336,
+          "inkBottom": 59.75
+        },
+        "charges": {
+          "inkTop": 79.91666666666667,
+          "marginTop": 6.317666666666668,
+          "inkBottom": 97.0
+        },
+        "defendants": {
+          "inkTop": 129.91666666666666,
+          "marginTop": 5.132666666666651,
+          "inkBottom": 150.0
+        }
+      },
+      "deltaY": -13.3
+    },
+    {
+      "id": "long",
+      "beforeBox": [
+        74,
+        61,
+        97,
+        27
+      ],
+      "afterBox": [
+        74,
+        47.7,
+        97,
+        27
+      ],
+      "fontSizes": [
+        10.5,
+        10.5
+      ],
+      "beforeInk": {
+        "case": {
+          "inkTop": 62.833333333333336,
+          "marginTop": 18.961333333333336,
+          "inkBottom": 84.75
+        },
+        "charges": {
+          "inkTop": 79.91666666666667,
+          "marginTop": 6.317666666666668,
+          "inkBottom": 97.0
+        },
+        "defendants": {
+          "inkTop": 129.91666666666666,
+          "marginTop": 5.132666666666651,
+          "inkBottom": 150.0
+        }
+      },
+      "afterInk": {
+        "case": {
+          "inkTop": 49.5,
+          "marginTop": 5.628,
+          "inkBottom": 71.41666666666667
+        },
+        "charges": {
+          "inkTop": 79.91666666666667,
+          "marginTop": 6.317666666666668,
+          "inkBottom": 97.0
+        },
+        "defendants": {
+          "inkTop": 129.91666666666666,
+          "marginTop": 5.132666666666651,
+          "inkBottom": 150.0
+        }
+      },
+      "deltaY": -13.3
+    }
+  ],
+  "inkMeasurementScale": 12,
+  "htmlSHA256": "50b5b053804d9658fb8e07b00c8a272a169f35b0de146b25cb0fd28531c290ab",
+  "windowsEdge104Verified": false,
+  "templateSHA256": "79e17a5375a286f23b383ae95752b0b8247c98b5b7d5d05396f1ba78b22d92df"
+}

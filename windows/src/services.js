@@ -21,7 +21,7 @@ export const bytes = (b64) =>
   Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 export const boxes = {
   // Measured case cell x=69.203..176.665, y=43.872..100.570 pt.
-  caseNumber: [74, 61, 97, 27],
+  caseNumber: [74, 47.7, 97, 27],
   defendants: [33, 128, 140, 111],
   charges: [180, 78, 151, 161],
   prosecutor: [385, 48, 112, 22],
